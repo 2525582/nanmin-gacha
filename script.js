@@ -1,6 +1,6 @@
 "use strict";
 /* 難民キャラガチャ
-   キャラデータ：ふわりキャラ図鑑（全85人）の名前・作者・性別のみを使用。
+   キャラデータ：ふわりキャラ図鑑（全89人）の名前・作者・性別のみを使用。
    img は図鑑のアイコン画像（images/char-番号.jpg）。
    PixAIプロンプトは誰の分も表示しない。全員「図鑑で紹介を見る」ボタンで図鑑へ案内する。 */
 const ATLAS_URL = "https://fuwari-character-atlas.constantnarwhal.chatgpt.site/";
@@ -91,7 +91,11 @@ const CHARACTERS = [
   { name: "マテ", author: "おしまいだらけ！", gender: "女性", img: "images/char-081.jpg" },
   { name: "ライオット・ヴァレンタイン", author: "ゆんゆん", gender: "男性", img: "images/char-082.jpg" },
   { name: "インホァ", author: "サクラサク", gender: "女性", img: "images/char-083.jpg" },
-  { name: "りな", author: "おしまいだらけ！", gender: "女性", img: "images/char-084.jpg" }
+  { name: "りな", author: "おしまいだらけ！", gender: "女性", img: "images/char-084.jpg" },
+  { name: "ミュータンテリカル", author: "おしまいだらけ！", gender: "女性", img: "images/char-085.jpg" },
+  { name: "メドゥアロ", author: "おしまいだらけ！", gender: "女性", img: "images/char-086.jpg" },
+  { name: "フォーチュンクラバ", author: "おしまいだらけ！", gender: "女性", img: "images/char-087.jpg" },
+  { name: "オキナ", author: "おしまいだらけ！", gender: "女性", img: "images/char-088.jpg" },
 ];
 CHARACTERS.forEach((c, i) => { c.id = i; });
 
