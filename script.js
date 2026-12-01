@@ -279,32 +279,17 @@ $("btn-again").addEventListener("click", () => {
   setTimeout(startTurn, 350);
 });
 
-/* 図鑑リンク：名前をコピーしてから図鑑を開く */
-function copyName(name) {
-  const done = () => showToast();
-  if (navigator.clipboard && navigator.clipboard.writeText) {
-    navigator.clipboard.writeText(name).then(done).catch(() => fallbackCopy(name, done));
-  } else { fallbackCopy(name, done); }
-}
-function fallbackCopy(text, done) {
-  const ta = document.createElement("textarea");
-  ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
-  document.body.appendChild(ta); ta.select();
-  try { document.execCommand("copy"); } catch (e) {}
-  document.body.removeChild(ta);
-  done();
-}
-let toastTimer = null;
-function showToast() {
-  const t = $("toast");
-  t.classList.remove("hidden");
-  clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => t.classList.add("hidden"), 2600);
+/* 図鑑リンク：図鑑のそのキャラのカード位置まで自動でスクロールするURLを開く。
+   図鑑にはキャラ別URLもモーダルへの直リンクもない（2026-12-01に ?q= / ?search= /
+   ?name= / #名前 / テキストフラグメントの5形式を実地検証済み）。唯一効いた
+   テキストフラグメント（#:~:text=名前）でカードまで飛ばし、名前を光らせる。
+   あとはカードを1回タップすれば紹介モーダルが開く。 */
+function atlasUrlFor(c) {
+  return ATLAS_URL + "#:~:text=" + encodeURIComponent(c.name);
 }
 function openAtlas(c, noteEl) {
-  copyName(c.name);
   if (noteEl) noteEl.classList.remove("hidden");
-  window.open(ATLAS_URL, "_blank", "noopener");
+  window.open(atlasUrlFor(c), "_blank", "noopener");
 }
 $("btn-atlas").addEventListener("click", () => { if (currentChar) openAtlas(currentChar, $("copy-note")); });
 
