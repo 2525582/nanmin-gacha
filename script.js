@@ -283,9 +283,49 @@ $("btn-again").addEventListener("click", () => {
    図鑑にはキャラ別URLもモーダルへの直リンクもない（2026-12-01に ?q= / ?search= /
    ?name= / #名前 / テキストフラグメントの5形式を実地検証済み）。唯一効いた
    テキストフラグメント（#:~:text=名前）でカードまで飛ばし、名前を光らせる。
-   あとはカードを1回タップすれば紹介モーダルが開く。 */
+   あとはカードを1回タップすれば紹介モーダルが開く。
+   注意：図鑑側で名字と名前が分かれて表示されるキャラは、名前そのままでは
+   一致せず飛ばない。その場合は「名字,名前」の範囲形式にする（実地検証済み）。
+   分かれるキャラは JUMP_RANGES に登録する。新キャラ追加時も、図鑑で
+   名字と名前が分かれて表示されていたらここに足すこと。 */
+const JUMP_RANGES = {
+  "紫ノ宮透花": ["紫ノ宮", "透花"],
+  "黒峰友都": ["黒峰", "友都"],
+  "雷霆黒瀬": ["雷霆", "黒瀬"],
+  "御玉漆荼": ["御玉", "漆荼"],
+  "陳景行": ["陳", "景行"],
+  "陳浩然": ["陳", "浩然"],
+  "王鋼牙": ["王", "鋼牙"],
+  "灰音ねう": ["灰音", "ねう"],
+  "皇帝": ["皇", "帝"],
+  "淡白瓏": ["淡白", "瓏"],
+  "柳璃蛇": ["柳", "璃蛇"],
+  "郭紫華": ["郭", "紫華"],
+  "塘坂蒿": ["塘坂", "蒿"],
+  "永眠スヤ": ["永眠", "スヤ"],
+  "永眠スイ": ["永眠", "スイ"],
+  "甘愚ろあ": ["甘愚", "ろあ"],
+  "影月トワ": ["影月", "トワ"],
+  "花崎愛留": ["花崎", "愛留"],
+  "華園棘薔薇": ["華園", "棘薔薇"],
+  "本郷正義": ["本郷", "正義"],
+  "梶原奏翔": ["梶原", "奏翔"],
+  "梶原隼人": ["梶原", "隼人"],
+  "梶原遥斗": ["梶原", "遥斗"],
+  "阿村悠": ["阿村", "悠"]
+};
 function atlasUrlFor(c) {
-  return ATLAS_URL + "#:~:text=" + encodeURIComponent(c.name);
+  let frag;
+  const r = JUMP_RANGES[c.name];
+  if (r) {
+    frag = encodeURIComponent(r[0]) + "," + encodeURIComponent(r[1]);
+  } else if (c.name.indexOf("・") !== -1) {
+    const p = c.name.split("・");
+    frag = encodeURIComponent(p[0]) + "," + encodeURIComponent(p.slice(1).join("・"));
+  } else {
+    frag = encodeURIComponent(c.name);
+  }
+  return ATLAS_URL + "#:~:text=" + frag;
 }
 function openAtlas(c, noteEl) {
   if (noteEl) noteEl.classList.remove("hidden");
