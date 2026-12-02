@@ -1,6 +1,6 @@
 # 難民キャラガチャ
 
-ふわりキャラ図鑑（https://fuwari-character-atlas.constantnarwhal.chatgpt.site/ ）の全89キャラが出てくる、本物みたいなガチャガチャ筐体サイト。
+ふわりキャラ図鑑（https://fuwari-character-atlas.constantnarwhal.chatgpt.site/ ）の全101キャラが出てくる、本物みたいなガチャガチャ筐体サイト。
 
 - ハンドルを押す／ドラッグで回す → ドームが揺れる → カプセルが下の受け口に落ちる → カプセルをタップ → 開封演出 → キャラ公開、の順番で進む（即公開はしない）。
 - 引いたキャラは図鑑（コレクション）に貯まる。進み具合は端末に保存される（localStorage キー：nanminGachaV1）。

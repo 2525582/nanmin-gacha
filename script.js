@@ -99,6 +99,15 @@ const CHARACTERS = [
   { name: "セレナ・カーリン", author: "烏龍茶", gender: "女性", img: "images/char-089.jpg" },
   { name: "ノア・アルゼイン", author: "花粉症", gender: "男性", img: "images/char-090.jpg" },
   { name: "ルベドラルゴン", author: "おしまいだらけ！", gender: "男性", img: "images/char-091.jpg" },
+  { name: "ルミリス・アラル", author: "是が非", gender: "女性", img: "images/char-092.jpg" },
+  { name: "ルシアン・ヴァロア", author: "ファルファッレ", gender: "男性", img: "images/char-093.jpg" },
+  { name: "懸糸", author: "さにむさん", gender: "男性", img: "images/char-094.jpg" },
+  { name: "アイネ", author: "おしまいだらけ！", gender: "女性", img: "images/char-095.jpg" },
+  { name: "フェン", author: "おしまいだらけ！", gender: "女性", img: "images/char-096.jpg" },
+  { name: "ネオ", author: "残機", gender: "男性", img: "images/char-097.jpg" },
+  { name: "ダークグラトニー", author: "おしまいだらけ！", gender: "女性", img: "images/char-098.jpg" },
+  { name: "イイズナ", author: "ヒガン 303.2", gender: "男性", img: "images/char-099.jpg" },
+  { name: "スパークアンバー", author: "おしまいだらけ！", gender: "男性", img: "images/char-100.jpg" }
 ];
 CHARACTERS.forEach((c, i) => { c.id = i; });
 
