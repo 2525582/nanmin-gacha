@@ -1,6 +1,6 @@
 "use strict";
 /* 難民キャラガチャ
-   キャラデータ：ふわりキャラ図鑑（全89人）の名前・作者・性別のみを使用。
+   キャラデータ：ふわりキャラ図鑑（全101人）の名前・作者・性別のみを使用。
    img は図鑑のアイコン画像（images/char-番号.jpg）。
    PixAIプロンプトは誰の分も表示しない。全員「図鑑で紹介を見る」ボタンで図鑑へ案内する。 */
 const ATLAS_URL = "https://fuwari-character-atlas.constantnarwhal.chatgpt.site/";
@@ -107,7 +107,16 @@ const CHARACTERS = [
   { name: "ネオ", author: "残機", gender: "男性", img: "images/char-097.jpg" },
   { name: "ダークグラトニー", author: "おしまいだらけ！", gender: "女性", img: "images/char-098.jpg" },
   { name: "イイズナ", author: "ヒガン 303.2", gender: "男性", img: "images/char-099.jpg" },
-  { name: "スパークアンバー", author: "おしまいだらけ！", gender: "男性", img: "images/char-100.jpg" }
+  { name: "スパークアンバー", author: "おしまいだらけ！", gender: "男性", img: "images/char-100.jpg" },
+  { name: "優來", author: "さにむさん", gender: "男性", img: "images/char-101.jpg" },
+  { name: "ラストライト・パレード", author: "ゆんゆん", gender: "女性", img: "images/char-102.jpg" },
+  { name: "ヘライロ", author: "ゆんゆん", gender: "男性", img: "images/char-103.jpg" },
+  { name: "タナカ", author: "ヒカリ", gender: "男性", img: "images/char-104.jpg" },
+  { name: "珌", author: "さつき", gender: "男性", img: "images/char-105.jpg" },
+  { name: "柚", author: "さつき", gender: "男性", img: "images/char-106.jpg" },
+  { name: "縁", author: "さつき", gender: "男性", img: "images/char-107.jpg" },
+  { name: "ラグシャ", author: "さにむさん", gender: "男性", img: "images/char-108.jpg" },
+  { name: "彗", author: "さつき", gender: "男性", img: "images/char-109.jpg" }
 ];
 CHARACTERS.forEach((c, i) => { c.id = i; });
 
