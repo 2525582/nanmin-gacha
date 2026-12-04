@@ -1,6 +1,6 @@
 "use strict";
 /* 難民キャラガチャ
-   キャラデータ：ふわりキャラ図鑑（全101人）の名前・作者・性別のみを使用。
+   キャラデータ：ふわりキャラ図鑑（全110人）の名前・作者・性別のみを使用。
    img は図鑑のアイコン画像（images/char-番号.jpg）。
    PixAIプロンプトは誰の分も表示しない。全員「図鑑で紹介を見る」ボタンで図鑑へ案内する。 */
 const ATLAS_URL = "https://fuwari-character-atlas.constantnarwhal.chatgpt.site/";
