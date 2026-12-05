@@ -1,6 +1,6 @@
 "use strict";
 /* 難民キャラガチャ
-   キャラデータ：ふわりキャラ図鑑（全110人）の名前・作者・性別のみを使用。
+   キャラデータ：ふわりキャラ図鑑（全113人）の名前・作者・性別のみを使用。
    img は図鑑のアイコン画像（images/char-番号.jpg）。
    PixAIプロンプトは誰の分も表示しない。全員「図鑑で紹介を見る」ボタンで図鑑へ案内する。 */
 const ATLAS_URL = "https://fuwari-character-atlas.constantnarwhal.chatgpt.site/";
@@ -116,7 +116,10 @@ const CHARACTERS = [
   { name: "柚", author: "さつき", gender: "男性", img: "images/char-106.jpg" },
   { name: "縁", author: "さつき", gender: "男性", img: "images/char-107.jpg" },
   { name: "ラグシャ", author: "さにむさん", gender: "男性", img: "images/char-108.jpg" },
-  { name: "彗", author: "さつき", gender: "男性", img: "images/char-109.jpg" }
+  { name: "彗", author: "さつき", gender: "男性", img: "images/char-109.jpg" },
+  { name: "結愛", author: "ものもの汰", gender: "女性", img: "images/char-110.jpg" },
+  { name: "アルベルト・ゲヘナ", author: "おしまいだらけ！", gender: "女性", img: "images/char-111.jpg" },
+  { name: "レミ", author: "白米", gender: "男性", img: "images/char-112.jpg" }
 ];
 CHARACTERS.forEach((c, i) => { c.id = i; });
 
