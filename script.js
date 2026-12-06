@@ -119,7 +119,12 @@ const CHARACTERS = [
   { name: "彗", author: "さつき", gender: "男性", img: "images/char-109.jpg" },
   { name: "結愛", author: "ものもの汰", gender: "女性", img: "images/char-110.jpg" },
   { name: "アルベルト・ゲヘナ", author: "おしまいだらけ！", gender: "女性", img: "images/char-111.jpg" },
-  { name: "レミ", author: "白米", gender: "男性", img: "images/char-112.jpg" }
+  { name: "レミ", author: "白米", gender: "男性", img: "images/char-112.jpg" },
+  { name: "小雪", author: "烏龍茶", gender: "女性", img: "images/char-113.jpg" },
+  { name: "霜禍", author: "サクラサク", gender: "男性", img: "images/char-114.jpg" },
+  { name: "家島風飛", author: "さにむさん", gender: "女性", img: "images/char-115.jpg" },
+  { name: "エルフィーナ", author: "おしまいだらけ！", gender: "女性", img: "images/char-116.jpg" },
+  { name: "レイシャ・ウィラス", author: "残機", gender: "男性", img: "images/char-117.jpg" }
 ];
 CHARACTERS.forEach((c, i) => { c.id = i; });
 
@@ -339,7 +344,8 @@ const JUMP_FRAG = {
   "小鳥遊夕": "小鳥遊 夕",
   "梶原奏翔": "梶原 奏翔",
   "梶原隼人": "梶原 隼人",
-  "永眠スイ": "永眠 スイ"
+  "永眠スイ": "永眠 スイ",
+  "家島風飛": "家島,風飛"
 };
 function atlasUrlFor(c) {
   let frag;
