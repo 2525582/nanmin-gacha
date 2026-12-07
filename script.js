@@ -124,7 +124,15 @@ const CHARACTERS = [
   { name: "霜禍", author: "サクラサク", gender: "男性", img: "images/char-114.jpg" },
   { name: "家島風飛", author: "さにむさん", gender: "女性", img: "images/char-115.jpg" },
   { name: "エルフィーナ", author: "おしまいだらけ！", gender: "女性", img: "images/char-116.jpg" },
-  { name: "レイシャ・ウィラス", author: "残機", gender: "男性", img: "images/char-117.jpg" }
+  { name: "レイシャ・ウィラス", author: "残機", gender: "男性", img: "images/char-117.jpg" },
+  { name: "Rt", author: "横木 零", gender: "女性", img: "images/char-118.jpg" },
+  { name: "ヴェルク", author: "かたつむり", gender: "男性", img: "images/char-119.jpg" },
+  { name: "眠ヶ谷眠夢", author: "幽眠", gender: "女性", img: "images/char-120.jpg" },
+  { name: "藤田晴音", author: "ムー", gender: "男性", img: "images/char-121.jpg" },
+  { name: "西園寺たけし", author: "ムー", gender: "男性", img: "images/char-122.jpg" },
+  { name: "田中冷夜", author: "ムー", gender: "男性", img: "images/char-123.jpg" },
+  { name: "手絡結布", author: "ファルファッレ", gender: "男性", img: "images/char-124.jpg" },
+  { name: "棺ヶ谷幽", author: "幽眠", gender: "男性", img: "images/char-125.jpg" }
 ];
 CHARACTERS.forEach((c, i) => { c.id = i; });
 
@@ -345,7 +353,12 @@ const JUMP_FRAG = {
   "梶原奏翔": "梶原 奏翔",
   "梶原隼人": "梶原 隼人",
   "永眠スイ": "永眠 スイ",
-  "家島風飛": "家島,風飛"
+  "家島風飛": "家島,風飛",
+  "藤田晴音": "藤田,晴音",
+  "西園寺たけし": "西園寺,たけし",
+  "田中冷夜": "田中,冷夜",
+  "手絡結布": "手絡,結布",
+  "棺ヶ谷幽": "棺ヶ谷,幽"
 };
 function atlasUrlFor(c) {
   let frag;
