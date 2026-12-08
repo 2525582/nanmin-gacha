@@ -132,7 +132,9 @@ const CHARACTERS = [
   { name: "西園寺たけし", author: "ムー", gender: "男性", img: "images/char-122.jpg" },
   { name: "田中冷夜", author: "ムー", gender: "男性", img: "images/char-123.jpg" },
   { name: "手絡結布", author: "ファルファッレ", gender: "男性", img: "images/char-124.jpg" },
-  { name: "棺ヶ谷幽", author: "幽眠", gender: "男性", img: "images/char-125.jpg" }
+  { name: "棺ヶ谷幽", author: "幽眠", gender: "男性", img: "images/char-125.jpg" },
+  { name: "ファル", author: "ファルファッレ", gender: "女性", img: "images/char-126.jpg" },
+  { name: "横木零", author: "横木 零", gender: "その他", img: "images/char-127.jpg" }
 ];
 CHARACTERS.forEach((c, i) => { c.id = i; });
 
@@ -358,7 +360,8 @@ const JUMP_FRAG = {
   "西園寺たけし": "西園寺,たけし",
   "田中冷夜": "田中,冷夜",
   "手絡結布": "手絡,結布",
-  "棺ヶ谷幽": "棺ヶ谷,幽"
+  "棺ヶ谷幽": "棺ヶ谷,幽",
+  "横木零": "横木,零"
 };
 function atlasUrlFor(c) {
   let frag;
