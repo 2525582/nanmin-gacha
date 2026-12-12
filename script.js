@@ -911,7 +911,7 @@ function fxStop() {
 var revealState = null;
 var SILHOUETTE_FILTER = "brightness(.14) saturate(0) contrast(1.3)";
 var SILHOUETTE_MIN_MS = 1200;  /* シルエット表示後、この間はタップでも公開へ進めない */
-var SILHOUETTE_AUTO_MS = 1700; /* 自動進行でもシルエットを約1.7秒確保する */
+var SILHOUETTE_AUTO_MS = 1400; /* 自動進行。最低1200msは維持し、余分な待ちだけ削る */
 function later(fn, ms) {
   var t = setTimeout(fn, ms);
   if (revealState) revealState.timers.push(t);
@@ -966,24 +966,57 @@ function recordPull(results, n) {
     .reverse().concat(saveData.recent).slice(0, 10);
   persist();
 }
+/* 押下（pointerdown）の瞬間に暗転＋召喚陣を先に出すための状態。
+   click確定までは抽選も保存もしない。指をボタン外で離したら戻す。 */
+var preReveal = null;
+var suppressPullClickUntil = 0;
+function preShowReveal(n, btn, force) {
+  if ((pulling && !force) || preReveal || el("chkSkip").checked) return;
+  var reveal = el("reveal");
+  reveal.className = "reveal is-r" + (reducedMotion ? " reduced" : "");
+  concealSummonImage();
+  el("summon").classList.add("hidden");
+  el("summonUnknown").classList.add("hidden");
+  el("starZone").classList.add("hidden");
+  el("vortexWrap").classList.add("hidden");
+  el("revealRays").classList.remove("on");
+  el("revealTap").classList.add("hidden");
+  el("revealCount").textContent = n > 1 ? "10連召喚" : "";
+  el("revealPhase").textContent = "召喚陣が、開く…";
+  var circle = el("summonCircle");
+  circle.classList.remove("hidden", "circle-out");
+  void circle.offsetWidth;
+  circle.classList.add("circle-in");
+  preReveal = { n: n, btn: btn };
+}
+function cancelPreReveal() {
+  if (!preReveal || pulling) return;
+  preReveal = null;
+  el("reveal").classList.add("hidden");
+  var circle = el("summonCircle");
+  circle.classList.add("hidden");
+  circle.classList.remove("circle-in", "circle-out");
+}
 function doPull(n, btn) {
   if (pulling) return;
   pulling = true;
   el("btnPull1").disabled = true;
   el("btnPull10").disabled = true;
   if (btn) btn.classList.add("is-pressing");
-  var results = [];
-  for (var i = 0; i < n; i++) results.push(pullOne());
-  recordPull(results, n);
-  if (el("chkSkip").checked) { finishPull(results); return; }
-  var best = bestRarity(results);
-  /* まず同じフレームで暗転＋召喚陣を出す。画像decode・音初期化・
-     履歴描画などの重い処理は、最初の描画が終わってから裏で行う。
-     同期処理が終わるまでブラウザは描画できないため、ここが
-     「押してから演出が来るまで遅い」の主因だった。 */
-  showRevealInstant(best, results);
-  var startHeavy = function () {
-    if (!revealState || revealState.results !== results || revealState.started) return;
+  var skip = el("chkSkip").checked;
+  /* pointerdownで先行表示済みならそのまま。キーボード等のclick経路でも
+     まず同じフレームで暗転＋召喚陣を出す。抽選・保存・履歴・preload・
+     音初期化はすべて初回描画の後。10連でも押した瞬間に演出が見える。 */
+  if (!skip && !preReveal) preShowReveal(n, btn, true);
+  var start = function () {
+    var results = [];
+    for (var i = 0; i < n; i++) results.push(pullOne());
+    recordPull(results, n);
+    if (skip) { preReveal = null; finishPull(results); return; }
+    var best = bestRarity(results);
+    var keepCircle = !!preReveal;
+    preReveal = null;
+    showRevealInstant(best, results, keepCircle);
     preloadResults(results); /* 渦・⟡の間にdecodeを終える */
     renderPullCount();
     renderCollection();
@@ -992,10 +1025,10 @@ function doPull(n, btn) {
     startRevealFx(best, results);
   };
   if (typeof requestAnimationFrame !== "undefined") {
-    requestAnimationFrame(function () { setTimeout(startHeavy, 0); });
-  } else setTimeout(startHeavy, 0);
+    requestAnimationFrame(function () { setTimeout(start, 0); });
+  } else setTimeout(start, 0);
 }
-function showRevealInstant(best, results) {
+function showRevealInstant(best, results, keepCircle) {
   var reveal = el("reveal");
   reveal.className = "reveal is-" + best.toLowerCase() + (reducedMotion ? " reduced" : "");
   revealState = { results: results, index: 0, phase: "circle", timers: [], best: best, started: false, ready: false };
@@ -1015,9 +1048,14 @@ function showRevealInstant(best, results) {
 
   /* フェーズ1：暗転〜召喚陣。星屑が中心へ吸い込まれる */
   var circle = el("summonCircle");
-  circle.classList.remove("hidden", "circle-out");
-  void circle.offsetWidth;
-  circle.classList.add("circle-in");
+  if (keepCircle && circle.classList.contains("circle-in")) {
+    /* pointerdownで先に出した召喚陣を止めずにそのまま使う */
+    circle.classList.remove("hidden", "circle-out");
+  } else {
+    circle.classList.remove("hidden", "circle-out", "circle-in");
+    void circle.offsetWidth;
+    circle.classList.add("circle-in");
+  }
 }
 function startRevealFx(best, results) {
   if (!revealState || revealState.results !== results) return;
@@ -1039,7 +1077,7 @@ function startRevealFx(best, results) {
     fxSetMode("vortex", RARITY_COLORS[best]);
     SoundFX.vortex();
     buzz([18, 40, 18]);
-  }, reducedMotion ? 450 : 950);
+  }, reducedMotion ? 300 : 550);
 
   later(function () {
     if (!revealState) return;
@@ -1050,7 +1088,7 @@ function startRevealFx(best, results) {
     el("revealPhase").textContent = "";
     fxSetMode("drift", RARITY_COLORS[best]);
     showStars(best, results);
-  }, reducedMotion ? 900 : 2250);
+  }, reducedMotion ? 650 : 1250);
 }
 function showStars(best, results) {
   var count = STARCOUNT[best];
@@ -1065,7 +1103,7 @@ function showStars(best, results) {
   el("starText").textContent = "";
   el("starZone").classList.remove("hidden");
   var dias = row.querySelectorAll(".star-dia");
-  var step = reducedMotion ? 150 : 360;
+  var step = reducedMotion ? 120 : 240;
   dias.forEach(function (d, i) {
     later(function () {
       if (!revealState) return;
@@ -1081,7 +1119,7 @@ function showStars(best, results) {
       fxRing(fx.cx, fx.cy, pink ? "#ff7ab8" : "#ffd166", pink ? 330 : 200);
       fxBurst(fx.cx, fx.cy, RARITY_COLORS[best], pink ? 90 : 26, pink ? 1.5 : 0.9);
       if (pink) el("reveal").classList.add("prism-flash");
-    }, 240 + i * step);
+    }, 80 + i * step);
   });
   later(function () {
     if (!revealState) return;
@@ -1093,13 +1131,13 @@ function showStars(best, results) {
     void el("starText").offsetWidth;
     el("starText").classList.add("star-text-pop");
     fxBurst(fx.cx, fx.cy, RARITY_COLORS[best], 46, 1.1);
-  }, 240 + count * step + 140);
+  }, 80 + (count - 1) * step + 180);
   later(function () {
     if (!revealState) return;
     el("starZone").classList.add("hidden");
     el("reveal").classList.remove("prism-flash");
     showSummon(0);
-  }, 240 + count * step + (reducedMotion ? 500 : 1100));
+  }, 80 + (count - 1) * step + (reducedMotion ? 300 : 420));
 }
 
 /* 画像を完全に暗転させる。src差し替えは必ずこの後。 */
@@ -1205,7 +1243,7 @@ function showSummon(index) {
           fxSetMode("drift", RARITY_COLORS[c.rarity]);
           later(function () {
             if (revealState && revealState.revealNow) revealState.revealNow();
-          }, reducedMotion ? 260 : 560);
+          }, reducedMotion ? 180 : 300);
         }
       });
     });
@@ -1282,7 +1320,7 @@ function applyReveal(c, special) {
     if (revealState && revealState.phase === "revealed" && revealState.index === revealIndex) {
       el("revealTap").classList.remove("hidden");
     }
-  }, 700);
+  }, 300);
 }
 function advanceReveal() {
   if (!revealState || !revealState.started) return;
@@ -1319,20 +1357,46 @@ function init() {
   renderPullCount();
   renderCollection();
   renderHistory();
-  el("btnPull1").addEventListener("click", function () { doPull(1, el("btnPull1")); });
-  el("btnPull10").addEventListener("click", function () { doPull(10, el("btnPull10")); });
-  ["btnPull1", "btnPull10"].forEach(function (id) {
-    var btn = el(id);
+  [["btnPull1", 1], ["btnPull10", 10]].forEach(function (pair) {
+    var btn = el(pair[0]), n = pair[1];
+    btn.addEventListener("click", function () {
+      if (Date.now() < suppressPullClickUntil) return; /* pointerup確定と二重実行しない */
+      doPull(n, btn);
+    });
     btn.addEventListener("pointerdown", function () {
       btn.classList.add("is-pressing");
-      warmUpPull(); /* 音・Canvasの初期化を押下時点で済ませる */
+      /* 押した瞬間に暗転＋召喚陣。音・Canvasの温めは描画の後で */
+      preShowReveal(n, btn);
+      if (typeof requestAnimationFrame !== "undefined") requestAnimationFrame(function () { warmUpPull(); });
+      else warmUpPull();
     }, { passive: true });
-    ["pointerup", "pointerleave", "pointercancel"].forEach(function (evName) {
+    ["pointerleave", "pointercancel"].forEach(function (evName) {
       btn.addEventListener(evName, function () {
         if (!pulling) btn.classList.remove("is-pressing");
       }, { passive: true });
     });
   });
+  /* 先行表示したオーバーレイがボタンを覆うため、確定はwindowで受ける。
+     ボタン内で離したらそのまま開始、外で離したら先行表示を取り消す。 */
+  if (typeof window !== "undefined" && window.addEventListener) {
+    window.addEventListener("pointerup", function (ev) {
+      if (!preReveal || pulling) return;
+      var btn = preReveal.btn, n = preReveal.n;
+      var r = btn.getBoundingClientRect ? btn.getBoundingClientRect() : null;
+      var inside = !r || (ev.clientX >= r.left && ev.clientX <= r.right &&
+                           ev.clientY >= r.top && ev.clientY <= r.bottom);
+      suppressPullClickUntil = Date.now() + 400;
+      if (inside) doPull(n, btn);
+      else { cancelPreReveal(); btn.classList.remove("is-pressing"); }
+    }, { passive: true });
+    window.addEventListener("pointercancel", function () {
+      if (preReveal && !pulling) {
+        var btn = preReveal.btn;
+        cancelPreReveal();
+        btn.classList.remove("is-pressing");
+      }
+    }, { passive: true });
+  }
   renderMuteButton();
   el("btnMute").addEventListener("click", function (ev) {
     ev.stopPropagation();
