@@ -850,3 +850,27 @@ body{background:radial-gradient(120% 60% at 50% -10%,#241a52 0%,rgba(36,26,82,0)
 .atlas-btn{margin-top:16px}
 .atlas-note{font-size:14px;font-weight:700;color:var(--ink-soft);line-height:1.7;margin-top:10px}
 .foot a{color:#a9dcff;font-weight:800}
+
+/* ===== 開始反応・チラ見え防止・カード表示安定化 ===== */
+/* 押した瞬間の反応 */
+.pull-btn.is-pressing{transform:scale(.96);filter:brightness(1.1)}
+/* 暗転ヴェールと召喚陣は最初から見える濃さで出す（フェード待ちにしない） */
+.reveal-veil{animation-duration:.25s}
+@keyframes circleIn{
+  0%{opacity:.5;transform:translate(-50%,-50%) scale(.78) rotate(-14deg)}
+  60%{opacity:1}
+  100%{opacity:1;transform:translate(-50%,-50%) scale(1) rotate(0deg)}
+}
+/* 暗転中はtransitionを切る：filter/opacityが徐々に暗くなる途中で
+   表示されると素の姿が透けるため、暗転は一瞬で確定させる */
+.summon-img.is-concealed{opacity:0 !important;visibility:hidden !important;transition:none !important}
+.summon.silhouette-on .summon-img{transition:none}
+/* 結果カード：画像decode完了までプレースホルダ、完了後にふわっと表示。
+   aspect-ratio固定なので読み込みで高さは変わらない */
+.result-card img{transition:opacity .25s ease}
+.result-card.is-loading{background:linear-gradient(110deg,#241a52 30%,#3a2a7a 50%,#241a52 70%);background-size:220% 100%;animation:cardBounce .72s cubic-bezier(.2,1.45,.35,1) both,cardShimmer 1.1s linear infinite}
+.result-card.is-loading img{opacity:0}
+@keyframes cardShimmer{from{background-position:180% 0}to{background-position:-40% 0}}
+/* 拡大表示：decode完了まで前の画像・空白を見せない */
+.zoom-img{transition:opacity .2s ease}
+.zoom-card.is-loading{background:linear-gradient(110deg,#241a52 30%,#3a2a7a 50%,#241a52 70%);background-size:220% 100%;animation:zoomIn .45s cubic-bezier(.2,.9,.3,1.2),cardShimmer 1.1s linear infinite}

@@ -431,6 +431,23 @@ function copyShareResult() {
     navigator.clipboard.writeText(text).then(done, fallback);
   } else fallback();
 }
+/* 結果カード画像はdecode完了後に表示する（空白・差し替わり防止）。
+   世代トークンで、古い描画の完了通知が新しい一覧を触らないようにする。 */
+var resultRenderToken = 0;
+function hookResultImages(grid) {
+  var token = ++resultRenderToken;
+  grid.querySelectorAll(".result-card").forEach(function (card) {
+    var img = card.querySelector("img");
+    if (!img) { card.classList.remove("is-loading"); return; }
+    var done = function () {
+      if (token !== resultRenderToken) return;
+      card.classList.remove("is-loading");
+    };
+    if (img.decode) img.decode().then(done, done);
+    else if (img.complete) done();
+    else { img.onload = done; img.onerror = done; }
+  });
+}
 function renderResults(results) {
   lastResults = results.slice();
   var shareRow = el("shareRow");
@@ -443,7 +460,7 @@ function renderResults(results) {
   var best = bestRarity(results);
   el("resultNote").textContent = "いちばんレアなのは " + best + " でした。カードをタップすると大きく見られます。";
   grid.innerHTML = results.map(function (c, i) {
-    return '<button type="button" class="result-card ring-' + c.rarity + '" data-zoom="' + c.id + '" data-rarity="' + c.rarity + '" style="animation-delay:' + (i * 0.09) + 's" aria-label="' + esc(c.name) + '（' + c.rarity + '）を大きく見る">' +
+    return '<button type="button" class="result-card is-loading ring-' + c.rarity + '" data-zoom="' + c.id + '" data-rarity="' + c.rarity + '" style="animation-delay:' + (i * 0.09) + 's" aria-label="' + esc(c.name) + '（' + c.rarity + '）を大きく見る">' +
       '<img src="' + c.img + '" alt="">' +
       '<span class="badge badge-rarity rarity-' + c.rarity + '">' + c.rarity + "</span>" +
       '<svg class="card-spark" aria-hidden="true"><use href="#icon-spark"></use></svg>' +
@@ -453,14 +470,36 @@ function renderResults(results) {
   grid.querySelectorAll("[data-zoom]").forEach(function (btn) {
     btn.addEventListener("click", function () { openZoom(btn.getAttribute("data-zoom"), btn.getAttribute("data-rarity")); });
   });
+  hookResultImages(grid);
 }
 
 /* ===== カード拡大 ===== */
+/* 拡大画像は暗転（opacity:0）のまま差し替え、decode完了後に表示する。
+   前のキャラが一瞬見える／空白になる競合を防ぐ。 */
+var zoomToken = 0;
+function beginZoomImage(c) {
+  var token = ++zoomToken;
+  var img = el("zoomImg");
+  var card = el("zoomCard");
+  if (card) card.classList.add("is-loading");
+  img.style.transition = "none";
+  img.style.opacity = "0";
+  img.src = c.img;
+  img.alt = c.name;
+  var done = function () {
+    if (token !== zoomToken) return;
+    img.style.transition = "opacity .2s ease";
+    img.style.opacity = "1";
+    if (card) card.classList.remove("is-loading");
+  };
+  if (img.decode) img.decode().then(done, done);
+  else if (img.complete) done();
+  else { img.onload = done; img.onerror = done; }
+}
 function openZoom(id, rarity) {
 var c = byId(id);
 if (!c) return;
-el("zoomImg").src = c.img;
-el("zoomImg").alt = c.name;
+beginZoomImage(c);
 var rar = el("zoomRarity");
 if (rarity && RARITY_ORDER.indexOf(rarity) >= 0) {
 rar.textContent = rarity;
@@ -478,7 +517,7 @@ el("zoomAtlasNote").classList.add("hidden");
 el("btnZoomAtlas").onclick = function () { openAtlas(c, el("zoomAtlasNote"));};
 el("zoom").classList.remove("hidden");
 }
-function closeZoom() { el("zoom").classList.add("hidden"); }
+function closeZoom() { zoomToken++; el("zoom").classList.add("hidden"); }
 
 /* ===== ガチャ演出 v16：Canvas粒子＋召喚陣＋合成音＋振動 =====
    シルエット・チラ見え防止の約束：
@@ -498,6 +537,7 @@ function preloadImage(src) {
   if (preloadCache[src]) return preloadCache[src];
   var p = new Promise(function (resolve) {
     var im = new Image();
+    im.decoding = "async";
     var done = function () { resolve(im); };
     im.onload = function () {
       if (im.decode) im.decode().then(done, done); else done();
@@ -511,6 +551,26 @@ function preloadImage(src) {
 function preloadResults(results) {
   results.forEach(function (c) { preloadImage(c.img); });
 }
+/* アイドル時間に少しずつ先読みする。一斉decodeは押下直後の描画を
+   詰まらせるので、数枚ずつに分けて裏で進める（難民版164人も同じ）。 */
+function scheduleIdle(fn) {
+  if (typeof window !== "undefined" && window.requestIdleCallback) {
+    window.requestIdleCallback(fn, { timeout: 2500 });
+  } else setTimeout(fn, 900);
+}
+var idlePreloadIndex = 0;
+function idlePreloadBatch() {
+  if (pulling || (typeof document !== "undefined" && document.hidden)) {
+    scheduleIdle(idlePreloadBatch); return;
+  }
+  var end = Math.min(CHARACTERS.length, idlePreloadIndex + 4);
+  for (var i = idlePreloadIndex; i < end; i++) preloadImage(CHARACTERS[i].img);
+  idlePreloadIndex = end;
+  if (end < CHARACTERS.length) scheduleIdle(idlePreloadBatch);
+}
+/* 押下（pointerdown）の時点で音とCanvasを温めておく。
+   click後の同期処理から重い初期化を外すための先回り。 */
+function warmUpPull() { ensureAudio(); fxResize(); }
 
 /* ---- 振動 ---- */
 function buzz(pattern) {
@@ -521,7 +581,7 @@ function buzz(pattern) {
 }
 
 /* ---- WebAudio合成音 ---- */
-var audioCtx = null, masterGain = null;
+var audioCtx = null, masterGain = null, noiseBuffer = null;
 var soundMuted = false;
 try { soundMuted = localStorage.getItem("nanminGachaMuted") === "1"; } catch (e) { soundMuted = false; }
 function ensureAudio() {
@@ -574,10 +634,13 @@ function tone(freq, dur, opt) {
 function noiseSweep(dur, f0, f1, peak, delay) {
   if (!audioCtx || soundMuted) return;
   var t0 = audioCtx.currentTime + (delay || 0);
-  var len = Math.max(1, Math.floor(audioCtx.sampleRate * dur));
-  var buf = audioCtx.createBuffer(1, len, audioCtx.sampleRate);
-  var data = buf.getChannelData(0);
-  for (var i = 0; i < len; i++) data[i] = Math.random() * 2 - 1;
+  if (!noiseBuffer || noiseBuffer.sampleRate !== audioCtx.sampleRate) {
+    var nlen = Math.floor(audioCtx.sampleRate * 1.6);
+    noiseBuffer = audioCtx.createBuffer(1, nlen, audioCtx.sampleRate);
+    var ndata = noiseBuffer.getChannelData(0);
+    for (var ni = 0; ni < nlen; ni++) ndata[ni] = Math.random() * 2 - 1;
+  }
+  var buf = noiseBuffer;
   var src = audioCtx.createBufferSource(); src.buffer = buf;
   var filter = audioCtx.createBiquadFilter();
   filter.type = "bandpass"; filter.Q.value = 1.1;
@@ -659,8 +722,12 @@ function fxResize() {
   var dpr = Math.min(2, window.devicePixelRatio || 1);
   fx.w = window.innerWidth || 390;
   fx.h = window.innerHeight || 700;
-  canvas.width = Math.floor(fx.w * dpr);
-  canvas.height = Math.floor(fx.h * dpr);
+  var pw = Math.floor(fx.w * dpr), ph = Math.floor(fx.h * dpr);
+  if (canvas.width === pw && canvas.height === ph && fx.ctx) {
+    fx.cx = fx.w / 2; fx.cy = fx.h * 0.44; return;
+  }
+  canvas.width = pw;
+  canvas.height = ph;
   if (fx.ctx && fx.ctx.setTransform) fx.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   fx.cx = fx.w / 2;
   fx.cy = fx.h * 0.44;
@@ -866,22 +933,31 @@ function shakeReveal(level) {
 function finishPull(results) {
   clearRevealTimers();
   fxStop();
+  summonToken++; /* 進行中のdecode完了通知を無効化する */
   el("reveal").classList.add("hidden");
+  el("reveal").classList.remove("chroma", "prism-flash", "shake-sm", "shake-lg");
+  var summon = el("summon");
+  summon.classList.add("hidden");
+  summon.classList.remove("revealed", "quick", "flipped", "silhouette-on", "is-special", "is-ssr", "is-ur", "punch");
+  el("summonCard").style.transform = "";
+  el("summonCard").style.transition = "";
+  concealSummonImage();
+  el("summonUnknown").classList.add("hidden");
+  el("revealRays").classList.remove("on");
+  el("revealTap").classList.add("hidden");
   revealState = null;
   pulling = false;
   el("btnPull1").disabled = false;
   el("btnPull10").disabled = false;
+  el("btnPull1").classList.remove("is-pressing");
+  el("btnPull10").classList.remove("is-pressing");
+  renderPullCount();
+  renderCollection();
+  renderHistory();
   renderResults(results);
   el("resultZone").scrollIntoView({ behavior: "smooth", block: "start" });
 }
-function doPull(n) {
-  if (pulling) return;
-  pulling = true;
-  el("btnPull1").disabled = true;
-  el("btnPull10").disabled = true;
-  var results = [];
-  for (var i = 0; i < n; i++) results.push(pullOne());
-  preloadResults(results); /* 演出が始まる前に次画像を読み込む */
+function recordPull(results, n) {
   saveData.spins += n;
   results.forEach(function (c) {
     if (saveData.obtained.indexOf(c.id) === -1) saveData.obtained.push(c.id);
@@ -889,18 +965,40 @@ function doPull(n) {
   saveData.recent = results.map(function (c) { return { id: c.id, rarity: c.rarity }; })
     .reverse().concat(saveData.recent).slice(0, 10);
   persist();
-  renderPullCount();
-  renderCollection();
-  renderHistory();
-  if (el("chkSkip").checked) { finishPull(results); return; }
-  ensureAudio(); /* 引くボタン起点で開始し自動再生制限を避ける */
-  playReveal(results);
 }
-function playReveal(results) {
+function doPull(n, btn) {
+  if (pulling) return;
+  pulling = true;
+  el("btnPull1").disabled = true;
+  el("btnPull10").disabled = true;
+  if (btn) btn.classList.add("is-pressing");
+  var results = [];
+  for (var i = 0; i < n; i++) results.push(pullOne());
+  recordPull(results, n);
+  if (el("chkSkip").checked) { finishPull(results); return; }
   var best = bestRarity(results);
+  /* まず同じフレームで暗転＋召喚陣を出す。画像decode・音初期化・
+     履歴描画などの重い処理は、最初の描画が終わってから裏で行う。
+     同期処理が終わるまでブラウザは描画できないため、ここが
+     「押してから演出が来るまで遅い」の主因だった。 */
+  showRevealInstant(best, results);
+  var startHeavy = function () {
+    if (!revealState || revealState.results !== results || revealState.started) return;
+    preloadResults(results); /* 渦・⟡の間にdecodeを終える */
+    renderPullCount();
+    renderCollection();
+    renderHistory();
+    ensureAudio(); /* 引くボタン起点で開始し自動再生制限を避ける */
+    startRevealFx(best, results);
+  };
+  if (typeof requestAnimationFrame !== "undefined") {
+    requestAnimationFrame(function () { setTimeout(startHeavy, 0); });
+  } else setTimeout(startHeavy, 0);
+}
+function showRevealInstant(best, results) {
   var reveal = el("reveal");
   reveal.className = "reveal is-" + best.toLowerCase() + (reducedMotion ? " reduced" : "");
-  revealState = { results: results, index: 0, phase: "circle", timers: [], best: best };
+  revealState = { results: results, index: 0, phase: "circle", timers: [], best: best, started: false, ready: false };
   renderMuteButton();
 
   /* 前回の公開状態を完全に消し、画像は暗転したままにする */
@@ -920,6 +1018,12 @@ function playReveal(results) {
   circle.classList.remove("hidden", "circle-out");
   void circle.offsetWidth;
   circle.classList.add("circle-in");
+}
+function startRevealFx(best, results) {
+  if (!revealState || revealState.results !== results) return;
+  revealState.started = true;
+  var reveal = el("reveal");
+  var circle = el("summonCircle");
   fxStart("converge", RARITY_COLORS[best]);
   SoundFX.circle();
   buzz(28);
@@ -999,10 +1103,16 @@ function showStars(best, results) {
 }
 
 /* 画像を完全に暗転させる。src差し替えは必ずこの後。 */
+var summonToken = 0;
 function concealSummonImage() {
   var img = el("summonImg");
+  /* transitionを切ってから暗転する。transitionが効いたままだと
+     opacity/filterが徐々に暗くなる途中で表示が始まり、キャッシュ済みで
+     decodeが速い時ほど素の姿が一瞬透けて見える（チラ見えの正体）。 */
+  img.style.transition = "none";
   img.classList.add("is-concealed");
   img.style.opacity = "0";
+  img.style.visibility = "hidden";
   img.style.filter = SILHOUETTE_FILTER;
   void img.offsetWidth; /* 暗転状態の描画をここで確定させる */
   return img;
@@ -1014,6 +1124,8 @@ function showSummon(index) {
   var c = results[index];
   var special = results.length === 1 || c.rarity === "SSR" || c.rarity === "UR";
   revealState.phase = special ? "silhouette" : "quick";
+  revealState.ready = false;
+  var token = ++summonToken;
   var summon = el("summon");
   var card = el("summonCard");
 
@@ -1047,6 +1159,7 @@ function showSummon(index) {
   var revealedDone = false;
   revealState.revealNow = function () {
     if (revealedDone || !revealState || revealState.index !== index) return;
+    if (!revealState.ready) return; /* decode完了前の高速タップで空白公開しない */
     /* シルエットが実際に表示されてから最低1.2秒は、どの経路でも公開しない */
     if (special && (!revealState.silhouetteAt || Date.now() < revealState.silhouetteUnlockAt)) return;
     revealedDone = true;
@@ -1057,14 +1170,27 @@ function showSummon(index) {
   preloadImage(c.img).then(function () {
     requestAnimationFrame(function () {
       requestAnimationFrame(function () {
-        if (!revealState || revealState.index !== index) return;
+        if (!revealState || revealState.index !== index || token !== summonToken) return;
         summon.classList.remove("hidden");
         card.style.transition = "";
         void summon.offsetWidth;
+        revealState.ready = true;
         if (special) {
-          summon.classList.add("silhouette-on");
+          /* 表示の瞬間もtransitionなし・シルエットfilter確定済みで出す。
+             1フレームでも素の姿が描画される順序にはならない。 */
+          img.style.transition = "none";
+          img.style.filter = SILHOUETTE_FILTER +
+            " drop-shadow(0 0 22px " + c.color + ")" +
+            " drop-shadow(-6px 0 14px rgba(255,95,162,.55))" +
+            " drop-shadow(6px 0 14px rgba(77,184,255,.55))";
           img.classList.remove("is-concealed");
-          img.style.opacity = "1"; /* filterはシルエットのまま */
+          img.style.visibility = "visible";
+          img.style.opacity = "1";
+          void img.offsetWidth;
+          summon.classList.add("silhouette-on");
+          requestAnimationFrame(function () {
+            if (token === summonToken) img.style.transition = "";
+          });
           el("summonUnknown").classList.remove("hidden");
           revealState.silhouetteAt = Date.now();
           revealState.silhouetteUnlockAt = revealState.silhouetteAt + SILHOUETTE_MIN_MS;
@@ -1115,8 +1241,10 @@ function applyReveal(c, special) {
   }).join("");
   el("summonQuote").textContent = "作者：" + c.author + " ／ " + c.gender;
 
+  var revealIndex = revealState.index;
   if (special) {
     /* シルエットから公開：filterを外す。画像自体は既に表示済みなのでチラ見えはない */
+    img.style.transition = "opacity .2s ease, filter .28s ease";
     img.classList.remove("is-concealed");
     img.style.opacity = "1";
     img.style.visibility = "visible";
@@ -1128,9 +1256,12 @@ function applyReveal(c, special) {
     img.style.filter = "none"; /* 表はまだ裏向き＋opacity 0なのでチラ見えしない */
     img.style.visibility = "visible";
     summon.classList.add("flipped");
-    setTimeout(function () {
+    later(function () {
+      if (!revealState || revealState.index !== revealIndex) return;
+      img.style.transition = "opacity .2s ease, filter .28s ease";
       img.classList.remove("is-concealed");
       img.style.opacity = "1";
+      img.style.visibility = "visible";
     }, reducedMotion ? 40 : 180);
     summon.classList.add("revealed");
   }
@@ -1148,11 +1279,13 @@ function applyReveal(c, special) {
     c.rarity === "UR" ? 150 : c.rarity === "SSR" ? 105 : 62,
     c.rarity === "UR" ? 1.6 : 1.15);
   later(function () {
-    if (revealState && revealState.phase === "revealed") el("revealTap").classList.remove("hidden");
+    if (revealState && revealState.phase === "revealed" && revealState.index === revealIndex) {
+      el("revealTap").classList.remove("hidden");
+    }
   }, 700);
 }
 function advanceReveal() {
-  if (!revealState) return;
+  if (!revealState || !revealState.started) return;
   if (revealState.phase === "circle" || revealState.phase === "vortex" || revealState.phase === "stars") {
     clearRevealTimers();
     el("summonCircle").classList.add("hidden");
@@ -1186,8 +1319,20 @@ function init() {
   renderPullCount();
   renderCollection();
   renderHistory();
-  el("btnPull1").addEventListener("click", function () { doPull(1); });
-  el("btnPull10").addEventListener("click", function () { doPull(10); });
+  el("btnPull1").addEventListener("click", function () { doPull(1, el("btnPull1")); });
+  el("btnPull10").addEventListener("click", function () { doPull(10, el("btnPull10")); });
+  ["btnPull1", "btnPull10"].forEach(function (id) {
+    var btn = el(id);
+    btn.addEventListener("pointerdown", function () {
+      btn.classList.add("is-pressing");
+      warmUpPull(); /* 音・Canvasの初期化を押下時点で済ませる */
+    }, { passive: true });
+    ["pointerup", "pointerleave", "pointercancel"].forEach(function (evName) {
+      btn.addEventListener(evName, function () {
+        if (!pulling) btn.classList.remove("is-pressing");
+      }, { passive: true });
+    });
+  });
   renderMuteButton();
   el("btnMute").addEventListener("click", function (ev) {
     ev.stopPropagation();
@@ -1197,13 +1342,8 @@ function init() {
   if (typeof window !== "undefined" && window.addEventListener) {
     window.addEventListener("resize", function () { if (revealState) fxResize(); });
   }
-  /* バナーの顔写真まわりを裏で読み込んでおく（引いた子の画像は引く瞬間に読み込む） */
-  setTimeout(function () {
-    BANNER_KEYS.forEach(function (key) {
-      preloadImage(bannerFeatured(key).img);
-      bannerUps(key).forEach(function (c) { preloadImage(c.img); });
-    });
-  }, 600);
+  /* Canvasを先に確保し、画像はアイドル時間に数枚ずつ先読みする */
+  scheduleIdle(function () { fxResize(); idlePreloadBatch(); });
   el("btnRevealSkip").addEventListener("click", function (ev) {
     ev.stopPropagation();
     if (revealState) finishPull(revealState.results);
