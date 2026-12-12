@@ -3,113 +3,296 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>難民キャラガチャ | ふわりキャラ図鑑の仲間たち</title>
-<meta name="description" content="ふわりキャラ図鑑の全128キャラが出てくる、本物みたいなガチャガチャ筐体サイト。ハンドルを回して、カプセルを開けて、集めよう。">
-<link rel="stylesheet" href="style.css?v=14">
+<title>難民キャラガチャ | 無料で無限に引けるガチャ</title>
+<meta name="description" content="ふわりキャラ図鑑の仲間たちが出る、無料で無限に引けるガチャサイト。">
+<link rel="stylesheet" href="style.css?v=15">
 </head>
 <body>
-<header class="site-header">
-  <p class="header-label">ORIGINAL CHARACTER GACHAGACHA</p>
-  <h1>難民キャラガチャ</h1>
-  <p class="header-sub">ふわりキャラ図鑑の仲間たち 全128人<br>ハンドルを回して、カプセルを開けて、集めよう。</p>
-  <nav class="main-nav">
-    <button id="nav-gacha" class="nav-btn active" type="button">ガチャを回す</button>
-    <button id="nav-collection" class="nav-btn" type="button">図鑑（コレクション）</button>
-  </nav>
-  <p class="progress-line">集めたキャラ：<span id="progress-count">0 / 128</span></p>
-</header>
+<svg class="svg-sprite" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="chromeEdge" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ff7ac2"/><stop offset=".24" stop-color="#fff7fd"/>
+      <stop offset=".48" stop-color="#8d96ad"/><stop offset=".72" stop-color="#eef6ff"/>
+      <stop offset="1" stop-color="#4db8ff"/>
+    </linearGradient>
+    <radialGradient id="blackGlass" cx=".35" cy=".25" r=".95">
+      <stop offset="0" stop-color="#3b2d73"/><stop offset=".45" stop-color="#14102e"/>
+      <stop offset="1" stop-color="#03030d"/>
+    </radialGradient>
+    <radialGradient id="sphereGlass" cx=".32" cy=".28" r=".9">
+      <stop offset="0" stop-color="#ffffff"/><stop offset=".28" stop-color="#a9c8ff"/>
+      <stop offset=".62" stop-color="#241b52"/><stop offset="1" stop-color="#050514"/>
+    </radialGradient>
+    <symbol id="icon-spark" viewBox="0 0 64 64">
+      <path d="M32 3c3.2 18.5 8.3 25.2 29 29-20.7 3.8-25.8 10.5-29 29-3.2-18.5-8.3-25.2-29-29 20.7-3.8 25.8-10.5 29-29Z" fill="url(#chromeEdge)"/>
+      <path d="M32 17c1.5 8.8 4 12.4 15 15-11 2.6-13.5 6.2-15 15-1.5-8.8-4-12.4-15-15 11-2.6 13.5-6.2 15-15Z" fill="#fff" opacity=".92"/>
+    </symbol>
+    <symbol id="icon-card-single" viewBox="0 0 64 64">
+      <ellipse cx="32" cy="32" rx="29" ry="13" fill="none" stroke="url(#chromeEdge)" stroke-width="2.4" transform="rotate(-24 32 32)"/>
+      <path d="M32 1l3 8-3-2-3 2Z M32 63l-3-8 3 2 3-2Z M1 32l8-3-2 3 2 3Z M63 32l-8 3 2-3-2-3Z" fill="url(#chromeEdge)"/>
+      <rect x="19" y="9" width="26" height="46" rx="5" fill="url(#blackGlass)" stroke="url(#chromeEdge)" stroke-width="3.4"/>
+      <rect x="23" y="13" width="18" height="38" rx="3" fill="none" stroke="#dfe9ff" stroke-opacity=".55" stroke-width="1.2"/>
+      <circle cx="32" cy="31" r="10.5" fill="none" stroke="url(#chromeEdge)" stroke-width="2.2"/>
+      <path d="M32 19c1.7 7.4 4.6 10.3 12 12-7.4 1.7-10.3 4.6-12 12-1.7-7.4-4.6-10.3-12-12 7.4-1.7 10.3-4.6 12-12Z" fill="url(#chromeEdge)"/>
+      <circle cx="25" cy="18" r="1.4" fill="#ffd7ee"/><circle cx="40" cy="47" r="1.3" fill="#bde6ff"/>
+    </symbol>
+    <symbol id="icon-card-fan" viewBox="0 0 64 64">
+      <g fill="url(#blackGlass)" stroke="url(#chromeEdge)" stroke-width="3">
+        <rect x="7" y="15" width="24" height="40" rx="5" transform="rotate(-19 19 55)"/>
+        <rect x="33" y="15" width="24" height="40" rx="5" transform="rotate(19 45 55)"/>
+        <rect x="20" y="8" width="24" height="46" rx="5"/>
+      </g>
+      <circle cx="32" cy="29" r="9.5" fill="none" stroke="url(#chromeEdge)" stroke-width="2"/>
+      <path d="M32 18c1.6 6.8 4.2 9.4 11 11-6.8 1.6-9.4 4.2-11 11-1.6-6.8-4.2-9.4-11-11 6.8-1.6 9.4-4.2 11-11Z" fill="url(#chromeEdge)"/>
+      <path d="M9 8l1.8 4.6L15 14l-4.2 1.4L9 20l-1.8-4.6L3 14l4.2-1.4Z M55 5l1.5 3.8L60 10l-3.5 1.2L55 15l-1.5-3.8L50 10l3.5-1.2Z" fill="#fff"/>
+    </symbol>
+    <symbol id="icon-fastforward" viewBox="0 0 64 64">
+      <circle cx="32" cy="32" r="28" fill="url(#blackGlass)" stroke="url(#chromeEdge)" stroke-width="3.2"/>
+      <path d="M17 18l17 14-17 14Z" fill="url(#blackGlass)" stroke="url(#chromeEdge)" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M33 18l17 14-17 14Z" fill="url(#blackGlass)" stroke="url(#chromeEdge)" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M21 24l8 8-8 8M37 24l8 8-8 8" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="2"/>
+    </symbol>
+    <symbol id="icon-info" viewBox="0 0 64 64">
+      <circle cx="32" cy="32" r="27" fill="url(#blackGlass)" stroke="url(#chromeEdge)" stroke-width="3.6"/>
+      <circle cx="32" cy="32" r="21" fill="none" stroke="#dfe9ff" stroke-opacity=".45" stroke-width="1.4"/>
+      <path d="M29 27h7v19h-7z" fill="#ff7ac2" opacity=".75" transform="translate(-1.6 1)"/>
+      <path d="M29 27h7v19h-7z" fill="#4db8ff" opacity=".75" transform="translate(1.6 1)"/>
+      <path d="M28.5 26.5h7V46h-7z" fill="url(#chromeEdge)"/>
+      <circle cx="32" cy="17.5" r="4.2" fill="url(#chromeEdge)"/>
+    </symbol>
+    <symbol id="icon-close-blade" viewBox="0 0 64 64">
+      <circle cx="32" cy="32" r="27" fill="url(#blackGlass)" stroke="url(#chromeEdge)" stroke-width="3.6"/>
+      <path d="M18 15l7 3 10 10 10-10 7-3-3 7-10 10 10 10 3 7-7-3-10-10-10 10-7 3 3-7 10-10-10-10Z" fill="url(#chromeEdge)"/>
+      <path d="M23 23l18 18M41 23L23 41" stroke="#fff" stroke-opacity=".8" stroke-width="2"/>
+    </symbol>
+    <symbol id="icon-share" viewBox="0 0 64 64">
+      <path d="M22 30L43 17M22 35l21 13M43 17v31" stroke="url(#chromeEdge)" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="18" cy="32" r="11" fill="url(#sphereGlass)" stroke="url(#chromeEdge)" stroke-width="3"/>
+      <circle cx="46" cy="15" r="10" fill="url(#sphereGlass)" stroke="url(#chromeEdge)" stroke-width="3"/>
+      <circle cx="46" cy="49" r="10" fill="url(#sphereGlass)" stroke="url(#chromeEdge)" stroke-width="3"/>
+      <circle cx="14" cy="27" r="2.4" fill="#fff"/><circle cx="42" cy="11" r="2.1" fill="#fff"/><circle cx="42" cy="45" r="2.1" fill="#fff"/>
+    </symbol>
+    <symbol id="icon-crest" viewBox="0 0 64 64">
+      <ellipse cx="32" cy="32" rx="30" ry="13" fill="none" stroke="url(#chromeEdge)" stroke-width="2.4" transform="rotate(-22 32 32)"/>
+      <path d="M32 0l4 11-4-3-4 3Z M32 64l-4-11 4 3 4-3Z M0 32l11-4-3 4 3 4Z M64 32l-11 4 3-4-3-4Z" fill="url(#chromeEdge)"/>
+      <circle cx="32" cy="32" r="19" fill="url(#blackGlass)" stroke="url(#chromeEdge)" stroke-width="3.4"/>
+      <circle cx="32" cy="32" r="14" fill="none" stroke="#dfe9ff" stroke-opacity=".5" stroke-width="1.3"/>
+      <path d="M32 17c2 8.8 5.2 12 14 14-8.8 2-12 5.2-14 14-2-8.8-5.2-12-14-14 8.8-2 12-5.2 14-14Z" fill="url(#chromeEdge)"/>
+    </symbol>
+    <symbol id="icon-orbit-ring" viewBox="0 0 80 80">
+      <ellipse cx="40" cy="40" rx="37" ry="16" fill="none" stroke="url(#chromeEdge)" stroke-width="2.6" transform="rotate(-24 40 40)"/>
+      <circle cx="40" cy="40" r="31" fill="none" stroke="url(#chromeEdge)" stroke-width="3.4"/>
+      <path d="M40 1l3.4 9L40 7l-3.4 3Z M40 79l-3.4-9L40 73l3.4-3Z M1 40l9-3.4L7 40l3 3.4Z M79 40l-9 3.4L73 40l-3-3.4Z" fill="url(#chromeEdge)"/>
+      <path d="M66 8l2 5 5 2-5 2-2 5-2-5-5-2 5-2Z" fill="#fff"/>
+    </symbol>
+    <!-- 音ON：音波あり・斜線なし／ミュート：斜線あり・音波なし。<use>の影DOMにはCSSが届かないためシンボル自体を切り替える -->
+    <symbol id="icon-speaker-on" viewBox="0 0 64 64">
+      <circle cx="32" cy="32" r="27" fill="url(#blackGlass)" stroke="url(#chromeEdge)" stroke-width="3.6"/>
+      <path d="M14 27h7l13-11v32L21 37h-7Z" fill="url(#chromeEdge)" stroke="#eef6ff" stroke-width="1.6" stroke-linejoin="round"/>
+      <path d="M40 24c3.4 4.6 3.4 11.4 0 16M45 19c6 7.4 6 18.6 0 26" fill="none" stroke="#bde6ff" stroke-width="3.4" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="icon-speaker-off" viewBox="0 0 64 64">
+      <circle cx="32" cy="32" r="27" fill="url(#blackGlass)" stroke="url(#chromeEdge)" stroke-width="3.6"/>
+      <path d="M14 27h7l13-11v32L21 37h-7Z" fill="url(#chromeEdge)" stroke="#eef6ff" stroke-width="1.6" stroke-linejoin="round" opacity=".55"/>
+      <path d="M15 49L49 15" stroke="#ff7ac2" stroke-width="4.4" stroke-linecap="round"/>
+    </symbol>
+  </defs>
+</svg>
+<div class="bg-orbs" aria-hidden="true"><i class="orb orb-a"></i><i class="orb orb-b"></i><i class="orb orb-c"></i></div>
 
-<main>
-  <!-- ガチャ画面 -->
-  <section id="screen-gacha" class="screen">
-    <div class="machine" id="machine">
-      <div class="machine-top"></div>
-      <div class="dome" id="dome">
-        <div class="dome-shine"></div>
-        <!-- カプセルは script.js が生成 -->
-      </div>
-      <div class="machine-body">
-        <div class="body-deco deco-left"></div>
-        <div class="knob-wrap">
-          <div class="knob" id="knob" role="button" tabindex="0" aria-label="ガチャのハンドル">
-            <div class="knob-bar"></div>
-            <div class="knob-center"></div>
-          </div>
-          <p class="knob-label">まわしてね</p>
-        </div>
-        <div class="body-deco deco-right">
-          <div class="coin-slot"></div>
-        </div>
-      </div>
-      <div class="tray" id="tray">
-        <p class="tray-hint" id="tray-hint">ハンドルを押すか、ドラッグで回してみてね</p>
-        <!-- 落ちてきたカプセルは script.js が生成 -->
-      </div>
-      <div class="machine-base"></div>
+<main id="app">
+  <header class="topbar">
+    <div class="brand">
+      <p class="brand-sub">ふわりキャラ図鑑の仲間たち</p>
+      <h1 class="brand-name">難民キャラガチャ</h1>
     </div>
+    <p class="pull-count" id="pullCount">累計 0回</p>
+  </header>
 
-    <!-- 開封演出 -->
-    <div class="opening hidden" id="opening">
-      <div class="opening-light"></div>
-      <div class="opening-capsule" id="opening-capsule">
-        <div class="cap-half cap-top"></div>
-        <div class="cap-half cap-bottom"></div>
-      </div>
-      <p class="opening-text">カプセルが開くよ…</p>
-    </div>
+  <p class="free-note">無料・無限に引けます。お金は一切かかりません。</p>
 
-    <!-- 結果 -->
-    <div class="result hidden" id="result">
-      <p class="new-badge hidden" id="new-badge">NEW!</p>
-      <div class="result-avatar" id="result-avatar"><span id="result-initial">？</span></div>
-      <h2 class="result-name" id="result-name"></h2>
-      <p class="result-author" id="result-author"></p>
-      <p class="result-gender" id="result-gender"></p>
-      <div class="result-buttons">
-        <button class="btn primary" id="btn-atlas" type="button">図鑑で紹介を見る</button>
-        <button class="btn" id="btn-again" type="button">もう一度回す</button>
-        <button class="btn" id="btn-to-collection" type="button">図鑑（コレクション）へ</button>
+  <nav class="banner-rail" id="bannerRail" aria-label="ガチャの種類を選ぶ"></nav>
+
+  <section class="stage" id="stage" aria-label="ピックアップキャラクター">
+    <img class="stage-img" id="stageImg" src="images/char-000.jpg" alt="ピックアップキャラクター">
+    <span class="corner corner-tl" aria-hidden="true"></span><span class="corner corner-tr" aria-hidden="true"></span>
+    <span class="corner corner-bl" aria-hidden="true"></span><span class="corner corner-br" aria-hidden="true"></span>
+    <svg class="stage-crest" aria-hidden="true"><use href="#icon-crest"></use></svg>
+    <div class="stage-shade" aria-hidden="true"></div>
+    <div class="stage-info">
+      <p class="stage-banner" id="bannerTitle">全員召喚</p>
+      <div class="stage-badges">
+        <span class="badge badge-rarity rarity-SSR" id="featuredRarity"></span>
+        <span class="badge badge-group" id="featuredGroup"></span>
       </div>
-      <p class="copy-note hidden" id="copy-note">図鑑でそのキャラのカードまで飛んだよ。光っているカードをタップすると紹介が開くよ。</p>
+      <h2 class="stage-name" id="featuredName"></h2>
+      <p class="stage-quote" id="featuredQuote"></p>
+      <p class="stage-desc" id="bannerDesc"></p>
+      <div class="stage-ups" id="bannerUps" aria-label="ピックアップキャラクター一覧"></div>
     </div>
   </section>
 
-  <!-- 図鑑画面 -->
-  <section id="screen-collection" class="screen hidden">
-    <div class="collection-head">
-      <h2>図鑑（コレクション）</h2>
-      <p>集めたキャラは色つきで表示されるよ。まだのキャラは ？？？ になっているよ。</p>
-      <p class="progress-line big">進み具合：<span id="progress-count-2">0 / 128</span></p>
-      <input id="search" type="search" placeholder="キャラ名・作者名で検索" autocomplete="off">
+  <div class="pull-row">
+    <button class="pull-btn pull-one" id="btnPull1" type="button">
+      <svg class="ui-icon pull-icon" aria-hidden="true"><use href="#icon-card-single"></use></svg>
+      <span class="pull-text"><span class="pull-main">1回引く</span><span class="pull-sub">無料</span></span>
+      <svg class="ui-icon pull-spark" aria-hidden="true"><use href="#icon-spark"></use></svg>
+    </button>
+    <button class="pull-btn pull-ten" id="btnPull10" type="button">
+      <svg class="ui-icon pull-icon" aria-hidden="true"><use href="#icon-card-fan"></use></svg>
+      <span class="pull-text"><span class="pull-main">10連引く</span><span class="pull-sub">無料・無限</span></span>
+      <svg class="ui-icon pull-spark" aria-hidden="true"><use href="#icon-spark"></use></svg>
+    </button>
+  </div>
+
+  <label class="skip-row" for="chkSkip">
+    <svg class="ui-icon skip-icon" aria-hidden="true"><use href="#icon-fastforward"></use></svg>
+    <span class="skip-text">演出をスキップして、すぐ結果を見る</span>
+    <input type="checkbox" id="chkSkip">
+    <span class="skip-switch" aria-hidden="true"><i></i></span>
+  </label>
+
+  <section class="result-zone" id="resultZone" aria-live="polite">
+    <h2 class="zone-title" id="resultTitle">結果はここに出ます</h2>
+    <p class="zone-note" id="resultNote">上のボタンで、いくらでも引いてください。カードをタップすると大きく見られます。</p>
+    <div class="share-row hidden" id="shareRow">
+      <button class="share-btn" id="btnShare" type="button">
+        <svg class="ui-icon share-icon" aria-hidden="true"><use href="#icon-share"></use></svg>
+        <span>結果をコピー</span>
+      </button>
+      <p class="share-msg" id="shareMsg" aria-live="polite"></p>
     </div>
-    <div class="grid" id="grid"></div>
-    <p class="no-hit hidden" id="no-hit">見つからなかったよ。別の言葉で探してみてね。</p>
+    <div class="result-grid" id="resultGrid"></div>
   </section>
+
+  <section class="history-zone">
+    <h2 class="zone-title">コレクション</h2>
+    <p class="collection-count" id="collectionCount">コレクション ― / ―人</p>
+    <div class="collection-bar" aria-hidden="true"><i id="collectionFill"></i></div>
+    <h2 class="zone-title">最近出た子たち</h2>
+    <div class="history-row" id="historyRow"><p class="zone-note">まだ引いていません。</p></div>
+  </section>
+
+  <details class="rates-box">
+    <summary><svg class="ui-icon info-icon" aria-hidden="true"><use href="#icon-info"></use></svg><span>提供割合を見る</span></summary>
+    <ul class="rates-list">
+      <li><span class="badge badge-rarity rarity-UR">UR</span> 3%</li>
+      <li><span class="badge badge-rarity rarity-SSR">SSR</span> 12%</li>
+      <li><span class="badge badge-rarity rarity-SR">SR</span> 35%</li>
+      <li><span class="badge badge-rarity rarity-R">R</span> 50%</li>
+    </ul>
+    <p class="rates-note">キャラは全員同じ確率です。レアリティは演出の豪華さです。選んだガチャの中のキャラから均等に抽選し、演出のレアリティは上記の割合で決まります。</p>
+  </details>
+
+  <footer class="foot">
+    <p>キャラと設定は各作者のものだよ。詳しい紹介は「ふわりキャラ図鑑」で見てね。</p>
+    <p><a href="https://oshimai-darake.github.io/fuwari-tsumugi/index.html#/" target="_blank" rel="noopener">ふわりキャラ図鑑はこちら</a></p>
+    <p>作：ぱんだ ／ このサイトは架空のガチャ遊びです。実際のお金はかかりません。</p>
+  </footer>
 </main>
 
-<!-- 詳細モーダル -->
-<div class="modal hidden" id="modal">
-  <div class="modal-card">
-    <button class="modal-close" id="modal-close" type="button" aria-label="閉じる">×</button>
-    <div class="result-avatar" id="modal-avatar"><span id="modal-initial">？</span></div>
-    <h2 class="result-name" id="modal-name"></h2>
-    <p class="result-author" id="modal-author"></p>
-    <p class="result-gender" id="modal-gender"></p>
-    <div class="result-buttons">
-      <button class="btn primary" id="modal-atlas" type="button">図鑑で紹介を見る</button>
-    </div>
-    <p class="copy-note hidden" id="modal-copy-note">図鑑でそのキャラのカードまで飛んだよ。光っているカードをタップすると紹介が開くよ。</p>
+<!-- ガチャ演出 -->
+<div class="reveal hidden" id="reveal" role="dialog" aria-modal="true" aria-label="ガチャ演出">
+  <canvas class="fx-canvas" id="fxCanvas" aria-hidden="true"></canvas>
+  <div class="reveal-veil" id="revealVeil" aria-hidden="true"></div>
+  <div class="reveal-glow" id="revealGlow" aria-hidden="true"></div>
+  <div class="reveal-rays" id="revealRays" aria-hidden="true"></div>
+
+  <!-- 召喚陣：銀クロームの円環＋楕円軌道＋棘 -->
+  <div class="summon-circle hidden" id="summonCircle" aria-hidden="true">
+    <svg viewBox="0 0 400 400" class="circle-svg">
+      <defs>
+        <linearGradient id="circleChrome" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#ff7ac2"/><stop offset=".3" stop-color="#fff7fd"/>
+          <stop offset=".55" stop-color="#8d96ad"/><stop offset=".78" stop-color="#eef6ff"/>
+          <stop offset="1" stop-color="#4db8ff"/>
+        </linearGradient>
+      </defs>
+      <g class="circle-spin-slow">
+        <circle cx="200" cy="200" r="188" fill="none" stroke="url(#circleChrome)" stroke-width="3"/>
+        <circle cx="200" cy="200" r="172" fill="none" stroke="url(#circleChrome)" stroke-width="1.4" stroke-dasharray="4 10"/>
+        <path d="M200 2l7 22-7-6-7 6Z M200 398l-7-22 7 6 7-6Z M2 200l22-7-6 7 6 7Z M398 200l-22 7 6-7-6-7Z" fill="url(#circleChrome)"/>
+        <path d="M200 34l5 12-5-4-5 4Z M200 366l-5-12 5 4 5-4Z M34 200l12-5-4 5 4 5Z M366 200l-12 5 4-5-4-5Z" fill="#fff"/>
+      </g>
+      <g class="circle-spin-rev">
+        <ellipse cx="200" cy="200" rx="196" ry="78" fill="none" stroke="url(#circleChrome)" stroke-width="2.4" transform="rotate(-24 200 200)"/>
+        <ellipse cx="200" cy="200" rx="196" ry="78" fill="none" stroke="url(#circleChrome)" stroke-width="1.6" stroke-dasharray="2 8" transform="rotate(38 200 200)"/>
+        <circle cx="200" cy="200" r="128" fill="none" stroke="url(#circleChrome)" stroke-width="2.6"/>
+        <circle cx="200" cy="200" r="112" fill="none" stroke="#dfe9ff" stroke-opacity=".55" stroke-width="1.2" stroke-dasharray="14 7"/>
+      </g>
+      <g class="circle-core">
+        <circle cx="200" cy="200" r="72" fill="rgba(10,8,36,.55)" stroke="url(#circleChrome)" stroke-width="3"/>
+        <path d="M200 138c7 34 20 47 54 54-34 7-47 20-54 54-7-34-20-47-54-54 34-7 47-20 54-54Z" fill="url(#circleChrome)"/>
+        <path d="M200 166c4 18 10 24 28 28-18 4-24 10-28 28-4-18-10-24-28-28 18-4 24-10 28-28Z" fill="#fff" opacity=".92"/>
+      </g>
+    </svg>
   </div>
+
+  <div class="vortex-wrap hidden" id="vortexWrap" aria-hidden="true">
+    <div class="vortex" id="vortex"></div>
+    <div class="vortex-core"></div>
+  </div>
+  <div class="reveal-particles" id="revealParticles" aria-hidden="true"></div>
+
+  <div class="star-zone hidden" id="starZone" aria-hidden="true">
+    <div class="star-row" id="starRow"></div>
+    <p class="star-text" id="starText"></p>
+  </div>
+
+  <div class="summon hidden" id="summon">
+    <div class="summon-pillar" id="summonPillar" aria-hidden="true"></div>
+    <div class="summon-aura" id="summonAura" aria-hidden="true"></div>
+    <div class="summon-card" id="summonCard">
+      <div class="summon-back" aria-hidden="true">
+        <svg class="summon-back-crest"><use href="#icon-crest"></use></svg>
+        <p class="summon-back-word">難民キャラガチャ</p>
+      </div>
+      <!-- 初期状態から暗転（opacity:0＋シルエットfilter）。JSも差し替え前に必ず暗転を再適用する -->
+      <img class="summon-img is-concealed" id="summonImg" src="images/char-000.jpg" alt="召喚されたキャラクター">
+      <div class="summon-shine" id="summonShine" aria-hidden="true"></div>
+    </div>
+    <p class="summon-unknown hidden" id="summonUnknown">？？？</p>
+    <div class="summon-flash" id="summonFlash" aria-hidden="true"></div>
+    <div class="summon-info" id="summonInfo">
+      <div class="stage-badges summon-badges">
+        <span class="badge badge-rarity" id="summonRarity">UR</span>
+        <span class="badge badge-group" id="summonGroup"></span>
+      </div>
+      <p class="summon-name" id="summonName"></p>
+      <p class="summon-quote" id="summonQuote"></p>
+    </div>
+  </div>
+
+  <p class="reveal-phase" id="revealPhase">召喚中…</p>
+  <p class="reveal-count" id="revealCount"></p>
+  <p class="reveal-tap hidden" id="revealTap">画面をタップで次へ</p>
+  <button class="reveal-mute" id="btnMute" type="button" aria-label="演出の音を切り替える" aria-pressed="false"><svg class="ui-icon mute-icon" aria-hidden="true"><use id="muteUse" href="#icon-speaker-on"></use></svg></button>
+  <button class="reveal-skip" id="btnRevealSkip" type="button"><svg class="ui-icon reveal-skip-icon" aria-hidden="true"><use href="#icon-fastforward"></use></svg><span>演出をスキップ</span></button>
 </div>
 
-<div class="toast hidden" id="toast">図鑑でそのキャラのカードまで飛んだよ。光っているカードをタップすると紹介が開くよ。</div>
+<!-- カード拡大表示 -->
+<div class="zoom hidden" id="zoom" role="dialog" aria-modal="true" aria-label="キャラクター詳細">
+  <div class="zoom-card" id="zoomCard">
+    <img class="zoom-img" id="zoomImg" src="images/char-000.jpg" alt="">
+    <div class="zoom-info">
+      <div class="stage-badges">
+        <span class="badge badge-rarity" id="zoomRarity">UR</span>
+        <span class="badge badge-group" id="zoomGroup"></span>
+      </div>
+      <p class="zoom-name" id="zoomName"></p>
+      <p class="zoom-role" id="zoomRole"></p>
+      <p class="zoom-quote" id="zoomQuote"></p>
+      <p class="zoom-setting" id="zoomSetting"></p>
+<button class="share-btn atlas-btn" id="btnZoomAtlas" type="button">
+<svg class="ui-icon share-icon" aria-hidden="true"><use href="#icon-share"></use></svg>
+<span>図鑑で紹介を見る</span>
+</button>
+<p class="atlas-note hidden" id="zoomAtlasNote">図鑑でそのキャラの紹介ページを開いたよ。</p>
+    </div>
+  </div>
+  <button class="zoom-close" id="btnZoomClose" type="button"><svg class="ui-icon close-icon" aria-hidden="true"><use href="#icon-close-blade"></use></svg><span>閉じる</span></button>
+</div>
 
-<footer class="site-footer">
-  <p>キャラと設定は各作者のものだよ。詳しい紹介は「ふわりキャラ図鑑」で見てね。</p>
-  <p><a href="https://fuwari-character-atlas.constantnarwhal.chatgpt.site/" target="_blank" rel="noopener">ふわりキャラ図鑑はこちら</a></p>
-  <p class="credit">作：ぱんだ</p>
-</footer>
-
-<script src="script.js?v=14"></script>
+<script src="script.js?v=15"></script>
 </body>
 </html>
