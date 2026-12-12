@@ -556,14 +556,15 @@ function preloadResults(results) {
 function scheduleIdle(fn) {
   if (typeof window !== "undefined" && window.requestIdleCallback) {
     window.requestIdleCallback(fn, { timeout: 2500 });
-  } else setTimeout(fn, 900);
+  } else setTimeout(fn, 1600);
 }
 var idlePreloadIndex = 0;
+var preloadPaused = false; /* 押下〜演出中は先読みを止めて描画に集中 */
 function idlePreloadBatch() {
-  if (pulling || (typeof document !== "undefined" && document.hidden)) {
+  if (pulling || preloadPaused || preReveal || (typeof document !== "undefined" && document.hidden)) {
     scheduleIdle(idlePreloadBatch); return;
   }
-  var end = Math.min(CHARACTERS.length, idlePreloadIndex + 4);
+  var end = Math.min(CHARACTERS.length, idlePreloadIndex + 2);
   for (var i = idlePreloadIndex; i < end; i++) preloadImage(CHARACTERS[i].img);
   idlePreloadIndex = end;
   if (end < CHARACTERS.length) scheduleIdle(idlePreloadBatch);
@@ -931,6 +932,9 @@ function shakeReveal(level) {
   setTimeout(function () { reveal.classList.remove("shake-sm", "shake-lg"); }, 560);
 }
 function finishPull(results) {
+  preloadPaused = false;
+  if (document.body) document.body.classList.remove("revealing");
+  scheduleIdle(idlePreloadBatch);
   clearRevealTimers();
   fxStop();
   summonToken++; /* 進行中のdecode完了通知を無効化する */
@@ -973,7 +977,9 @@ var suppressPullClickUntil = 0;
 function preShowReveal(n, btn, force) {
   if ((pulling && !force) || preReveal || el("chkSkip").checked) return;
   var reveal = el("reveal");
-  reveal.className = "reveal is-r" + (reducedMotion ? " reduced" : "");
+  preloadPaused = true;
+  if (document.body) document.body.classList.add("revealing");
+  reveal.className = "reveal pre is-r" + (reducedMotion ? " reduced" : "");
   concealSummonImage();
   el("summon").classList.add("hidden");
   el("summonUnknown").classList.add("hidden");
@@ -985,13 +991,19 @@ function preShowReveal(n, btn, force) {
   el("revealPhase").textContent = "召喚陣が、開く…";
   var circle = el("summonCircle");
   circle.classList.remove("hidden", "circle-out");
-  void circle.offsetWidth;
-  circle.classList.add("circle-in");
+  /* 強制リフローなし。暗転を先に描画し、召喚陣アニメは次フレームから */
+  if (!circle.classList.contains("circle-in")) {
+    if (typeof requestAnimationFrame !== "undefined") {
+      requestAnimationFrame(function () { circle.classList.add("circle-in"); });
+    } else circle.classList.add("circle-in");
+  }
   preReveal = { n: n, btn: btn };
 }
 function cancelPreReveal() {
   if (!preReveal || pulling) return;
   preReveal = null;
+  preloadPaused = false;
+  if (document.body) document.body.classList.remove("revealing");
   el("reveal").classList.add("hidden");
   var circle = el("summonCircle");
   circle.classList.add("hidden");
@@ -1060,6 +1072,7 @@ function showRevealInstant(best, results, keepCircle) {
 function startRevealFx(best, results) {
   if (!revealState || revealState.results !== results) return;
   revealState.started = true;
+  el("reveal").classList.remove("pre"); /* 初回描画後に重い装飾を有効化 */
   var reveal = el("reveal");
   var circle = el("summonCircle");
   fxStart("converge", RARITY_COLORS[best]);
@@ -1363,13 +1376,15 @@ function init() {
       if (Date.now() < suppressPullClickUntil) return; /* pointerup確定と二重実行しない */
       doPull(n, btn);
     });
-    btn.addEventListener("pointerdown", function () {
+    var onPress = function () {
       btn.classList.add("is-pressing");
-      /* 押した瞬間に暗転＋召喚陣。音・Canvasの温めは描画の後で */
+      /* 押した瞬間に軽い暗転だけ即描画。音・Canvas初期化は
+         初回描画をブロックするのでここでは一切しない（開始処理側で行う） */
       preShowReveal(n, btn);
-      if (typeof requestAnimationFrame !== "undefined") requestAnimationFrame(function () { warmUpPull(); });
-      else warmUpPull();
-    }, { passive: true });
+    };
+    btn.addEventListener("pointerdown", onPress, { passive: true });
+    /* iOSアプリ内ブラウザでpointerdownが遅れる場合の保険（preRevealで重複防止） */
+    btn.addEventListener("touchstart", onPress, { passive: true });
     ["pointerleave", "pointercancel"].forEach(function (evName) {
       btn.addEventListener(evName, function () {
         if (!pulling) btn.classList.remove("is-pressing");
