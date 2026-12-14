@@ -174,7 +174,11 @@ const CHARACTERS = [
   { name: "ヴィーヴォ", author: "ファルファッレ", gender: "男性", img: "images/char-162.jpg", atlasId: "ea78dedf-c594-4b56-805f-71a213f2247b" },
   { name: "グラーヴェ", author: "ファルファッレ", gender: "女性", img: "images/char-163.jpg", atlasId: "27e4d443-bdf1-4c49-84a1-53f3ece5e03a" },
   { name: "相楽 龍司", author: "さにむさん", gender: "男性", img: "images/char-164.jpg", atlasId: "98293e6b-81e1-4e17-a98e-f91ca8b622f0" },
-  { name: "エリファス・ユルハ", author: "さにむさん", gender: "男性", img: "images/char-165.jpg", atlasId: "3331e20a-1c26-4cef-948f-db292204c45f" }
+  { name: "エリファス・ユルハ", author: "さにむさん", gender: "男性", img: "images/char-165.jpg", atlasId: "3331e20a-1c26-4cef-948f-db292204c45f" },
+  { name: "ヴェルミーネ", author: "ムー", gender: "無性", img: "images/char-166.jpg", atlasId: "34282d5a-5bda-42b3-a3b1-573efa6b658e" },
+  { name: "リエル", author: "ものもの汰", gender: "男性", img: "images/char-167.jpg", atlasId: "ece84a64-a604-4125-a875-2e5e6c72a1f8" },
+  { name: "ノエル", author: "ものもの汰", gender: "女性", img: "images/char-168.jpg", atlasId: "8564a1f1-9674-4502-9080-539fa666a598" },
+  { name: "София Николаевна Орлова", author: "さびな", gender: "女性", img: "images/char-169.jpg", atlasId: "4c87a4dd-824a-402d-beb5-0e6f10363d2d" }
 ];
 
 /* 並び順の番号がそのままID（保存データ nanminGachaV1 の obtained がこの番号を指す。
