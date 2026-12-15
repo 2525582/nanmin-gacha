@@ -178,7 +178,9 @@ const CHARACTERS = [
   { name: "ヴェルミーネ", author: "ムー", gender: "無性", img: "images/char-166.jpg", atlasId: "34282d5a-5bda-42b3-a3b1-573efa6b658e" },
   { name: "リエル", author: "ものもの汰", gender: "男性", img: "images/char-167.jpg", atlasId: "ece84a64-a604-4125-a875-2e5e6c72a1f8" },
   { name: "ノエル", author: "ものもの汰", gender: "女性", img: "images/char-168.jpg", atlasId: "8564a1f1-9674-4502-9080-539fa666a598" },
-  { name: "София Николаевна Орлова", author: "さびな", gender: "女性", img: "images/char-169.jpg", atlasId: "4c87a4dd-824a-402d-beb5-0e6f10363d2d" }
+  { name: "София Николаевна Орлова", author: "さびな", gender: "女性", img: "images/char-169.jpg", atlasId: "4c87a4dd-824a-402d-beb5-0e6f10363d2d" },
+  { name: "五十嵐 龍騎", author: "残機", gender: "男性", img: "images/char-170.jpg", atlasId: "37fb9ba8-eaea-4758-9174-6c68b8bc153b" },
+  { name: "ジエ", author: "白米", gender: "男性", img: "images/char-171.jpg", atlasId: "e9af8d63-d6b4-4f79-8a78-2b78e6d24799" }
 ];
 
 /* 並び順の番号がそのままID（保存データ nanminGachaV1 の obtained がこの番号を指す。
