@@ -191,7 +191,17 @@ const CHARACTERS = [
   { name: "墨", author: "burium", gender: "男性", img: "images/char-179.jpg", atlasId: "fdfc2e33-8d6b-4c20-91e0-40f0f351546b" },
   { name: "緋炎", author: "ヒカリ", gender: "男性", img: "images/char-180.jpg", atlasId: "740e076a-dfd5-4c35-afcd-b913d72bb72f" },
   { name: "こん吉", author: "ヨソロー", gender: "男性", img: "images/char-181.jpg", atlasId: "33e7bd03-395f-43d0-9ef9-c34091cb5ef8" },
-  { name: "狸塚 景虎", author: "めると", gender: "男性", img: "images/char-182.jpg", atlasId: "2a6469ae-1ecf-40ea-b284-2f45595016b0" }
+  { name: "狸塚 景虎", author: "めると", gender: "男性", img: "images/char-182.jpg", atlasId: "2a6469ae-1ecf-40ea-b284-2f45595016b0" },
+  { name: "ヴァルゼン", author: "わん公", gender: "男性", img: "images/char-183.jpg", atlasId: "33528763-e286-4c10-b098-1bb8ca881471" },
+  { name: "水瀬", author: "水瀬", gender: "女性", img: "images/char-184.jpg", atlasId: "325fd257-7e65-4bcd-8fd7-a6b362ca5e1a" },
+  { name: "羽雲ねむ", author: "再起動失敗にゃ〜", gender: "男性", img: "images/char-185.jpg", atlasId: "74a24344-65f4-489a-9703-03607728e3eb" },
+  { name: "メリン", author: "まにゃ", gender: "女性", img: "images/char-186.jpg", atlasId: "85008075-60ac-42f9-852a-d9cb4fe88e67" },
+  { name: "ルクスリア", author: "まにゃ", gender: "女性", img: "images/char-187.jpg", atlasId: "d8df9450-ac95-4e4f-b51a-d5d472c6d91c" },
+  { name: "スイ", author: "澱", gender: "男性", img: "images/char-188.jpg", atlasId: "471ad4e4-67b9-4fb5-9ba2-e9686221e802" },
+  { name: "鵺", author: "澱", gender: "不明", img: "images/char-189.jpg", atlasId: "8981e528-81d5-4a06-9131-72d2ab46e504" },
+  { name: "チエリ", author: "澱", gender: "女性", img: "images/char-190.jpg", atlasId: "8a3de67f-981f-4d76-9968-5647a9f95963" },
+  { name: "伊藤瀬名", author: "maria", gender: "男性", img: "images/char-191.jpg", atlasId: "fa9c9fc4-d45b-44e9-a4f2-e0dd6bb273ab" },
+  { name: "灰沢 佑", author: "再起動失敗にゃ〜", gender: "男性", img: "images/char-192.jpg", atlasId: "b24d2b1f-0250-4269-bd09-8203f926ee58" }
 ];
 
 /* 並び順の番号がそのままID（保存データ nanminGachaV1 の obtained がこの番号を指す。
