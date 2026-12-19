@@ -201,7 +201,18 @@ const CHARACTERS = [
   { name: "鵺", author: "澱", gender: "不明", img: "images/char-189.jpg", atlasId: "8981e528-81d5-4a06-9131-72d2ab46e504" },
   { name: "チエリ", author: "澱", gender: "女性", img: "images/char-190.jpg", atlasId: "8a3de67f-981f-4d76-9968-5647a9f95963" },
   { name: "伊藤瀬名", author: "maria", gender: "男性", img: "images/char-191.jpg", atlasId: "fa9c9fc4-d45b-44e9-a4f2-e0dd6bb273ab" },
-  { name: "灰沢 佑", author: "再起動失敗にゃ〜", gender: "男性", img: "images/char-192.jpg", atlasId: "b24d2b1f-0250-4269-bd09-8203f926ee58" }
+  { name: "灰沢 佑", author: "再起動失敗にゃ〜", gender: "男性", img: "images/char-192.jpg", atlasId: "b24d2b1f-0250-4269-bd09-8203f926ee58" },
+  { name: "シエル・ハティ", author: "烏龍茶", gender: "男性", img: "images/char-193.jpg", atlasId: "27025749-cd86-4abd-bcd0-5dfd6ccec209" },
+  { name: "ユアル・ノスト", author: "ヒカリ", gender: "男性", img: "images/char-194.jpg", atlasId: "e048833b-1118-41a3-af00-d3136f2f828a" },
+  { name: "ランナ", author: "さにむさん", gender: "女性", img: "images/char-195.jpg", atlasId: "8ed15949-f96c-4b0a-bcc8-e08f28bb26d0" },
+  { name: "雨縫 深月", author: "横木 零", gender: "男性", img: "images/char-196.jpg", atlasId: "c7573d5f-527c-4a67-9bf3-8bfc3c13046b" },
+  { name: "琥珀こむぎ", author: "花粉症", gender: "不明", img: "images/char-197.jpg", atlasId: "05156ab4-d250-4b5f-8b28-4f279c67c75b" },
+  { name: "ヒイロ", author: "ぱんだ", gender: "女性", img: "images/char-198.jpg", atlasId: "4dc6c369-a0a5-4f13-9bd9-727ddb18457c" },
+  { name: "四季織 澄怜", author: "幽眠", gender: "男性", img: "images/char-199.jpg", atlasId: "53e6fffc-bf2f-4e6f-aaa7-689f49d16207" },
+  { name: "ラヴェネ・アルレ・シャフィリーラ", author: "是が非", gender: "女性", img: "images/char-200.jpg", atlasId: "00c70ebb-a8a2-49c4-ab29-7d6707518474" },
+  { name: "ノチェル・コトース・シャフィリーラ", author: "是が非", gender: "男性", img: "images/char-201.jpg", atlasId: "913e67e5-fc59-41c7-be23-6d23df989ab6" },
+  { name: "ノクティス・カロン", author: "残機", gender: "男性", img: "images/char-202.jpg", atlasId: "bca7bf2c-7359-485d-a917-d0f9c19bafd0" },
+  { name: "エイデン・エイベル", author: "ヒカリ", gender: "男性", img: "images/char-203.jpg", atlasId: "6fd15649-2ae4-419f-87d9-364b324f1a29" }
 ];
 
 /* 並び順の番号がそのままID（保存データ nanminGachaV1 の obtained がこの番号を指す。
