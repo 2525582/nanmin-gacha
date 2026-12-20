@@ -212,7 +212,11 @@ const CHARACTERS = [
   { name: "ラヴェネ・アルレ・シャフィリーラ", author: "是が非", gender: "女性", img: "images/char-200.jpg", atlasId: "00c70ebb-a8a2-49c4-ab29-7d6707518474" },
   { name: "ノチェル・コトース・シャフィリーラ", author: "是が非", gender: "男性", img: "images/char-201.jpg", atlasId: "913e67e5-fc59-41c7-be23-6d23df989ab6" },
   { name: "ノクティス・カロン", author: "残機", gender: "男性", img: "images/char-202.jpg", atlasId: "bca7bf2c-7359-485d-a917-d0f9c19bafd0" },
-  { name: "エイデン・エイベル", author: "ヒカリ", gender: "男性", img: "images/char-203.jpg", atlasId: "6fd15649-2ae4-419f-87d9-364b324f1a29" }
+  { name: "エイデン・エイベル", author: "ヒカリ", gender: "男性", img: "images/char-203.jpg", atlasId: "6fd15649-2ae4-419f-87d9-364b324f1a29" },
+  { name: "トマーサ・フローレス・ロマニ", author: "ゆんゆん", gender: "男性", img: "images/char-204.jpg", atlasId: "e851cf1e-24e9-417a-b6ec-1f53153e20b7" },
+  { name: "バジリオ・フローレス・ロマニ", author: "ゆんゆん", gender: "男性", img: "images/char-205.jpg", atlasId: "8c1ba4eb-7b57-4688-ae3e-ec7fc86bee89" },
+  { name: "榊 夜璃", author: "幽眠", gender: "男性", img: "images/char-206.jpg", atlasId: "e021f0f6-6eda-4594-be5b-02ade2c42a6d" },
+  { name: "シャル・グラヴィエル", author: "残機", gender: "女性", img: "images/char-207.jpg", atlasId: "3b770170-694a-45fd-9ffb-afc394da8396" }
 ];
 
 /* 並び順の番号がそのままID（保存データ nanminGachaV1 の obtained がこの番号を指す。
