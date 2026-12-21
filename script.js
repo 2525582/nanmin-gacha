@@ -216,7 +216,11 @@ const CHARACTERS = [
   { name: "トマーサ・フローレス・ロマニ", author: "ゆんゆん", gender: "男性", img: "images/char-204.jpg", atlasId: "e851cf1e-24e9-417a-b6ec-1f53153e20b7" },
   { name: "バジリオ・フローレス・ロマニ", author: "ゆんゆん", gender: "男性", img: "images/char-205.jpg", atlasId: "8c1ba4eb-7b57-4688-ae3e-ec7fc86bee89" },
   { name: "榊 夜璃", author: "幽眠", gender: "男性", img: "images/char-206.jpg", atlasId: "e021f0f6-6eda-4594-be5b-02ade2c42a6d" },
-  { name: "シャル・グラヴィエル", author: "残機", gender: "女性", img: "images/char-207.jpg", atlasId: "3b770170-694a-45fd-9ffb-afc394da8396" }
+  { name: "シャル・グラヴィエル", author: "残機", gender: "女性", img: "images/char-207.jpg", atlasId: "3b770170-694a-45fd-9ffb-afc394da8396" },
+  { name: "峰崎", author: "ヒカリ", gender: "男性", img: "images/char-208.jpg", atlasId: "030458c5-4c9a-4fa8-b71a-4fd5b074b220" },
+  { name: "木秋黄秋", author: "ヒカリ", gender: "男性", img: "images/char-209.jpg", atlasId: "69a48e6b-f861-4d4d-b126-2178ab0202f6" },
+  { name: "テオフィル・ミゼル", author: "横木 零", gender: "男性", img: "images/char-210.jpg", atlasId: "80dad7da-0c72-4f1b-84c0-1af9a5359a05" },
+  { name: "ヒトガタ", author: "花粉症", gender: "不明", img: "images/char-211.jpg", atlasId: "4ebff37d-b64d-4dd6-8d12-0bb3d522aaff" }
 ];
 
 /* 並び順の番号がそのままID（保存データ nanminGachaV1 の obtained がこの番号を指す。
