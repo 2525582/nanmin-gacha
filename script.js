@@ -220,7 +220,12 @@ const CHARACTERS = [
   { name: "峰崎", author: "ヒカリ", gender: "男性", img: "images/char-208.jpg", atlasId: "030458c5-4c9a-4fa8-b71a-4fd5b074b220" },
   { name: "木秋黄秋", author: "ヒカリ", gender: "男性", img: "images/char-209.jpg", atlasId: "69a48e6b-f861-4d4d-b126-2178ab0202f6" },
   { name: "テオフィル・ミゼル", author: "横木 零", gender: "男性", img: "images/char-210.jpg", atlasId: "80dad7da-0c72-4f1b-84c0-1af9a5359a05" },
-  { name: "ヒトガタ", author: "花粉症", gender: "不明", img: "images/char-211.jpg", atlasId: "4ebff37d-b64d-4dd6-8d12-0bb3d522aaff" }
+  { name: "ヒトガタ", author: "花粉症", gender: "不明", img: "images/char-211.jpg", atlasId: "4ebff37d-b64d-4dd6-8d12-0bb3d522aaff" },
+  { name: "ピンキーチェリー", author: "ファルファッレ", gender: "女性", img: "images/char-212.jpg", atlasId: "409401eb-325b-48b5-98ca-3c3878b1d1d2" },
+  { name: "キャンディーローズ", author: "ファルファッレ", gender: "女性", img: "images/char-213.jpg", atlasId: "363a0198-885d-4565-9d51-ae6fadb7042b" },
+  { name: "シャイニーシトラス", author: "ファルファッレ", gender: "女性", img: "images/char-214.jpg", atlasId: "e16f67f2-ec8b-4482-b7da-7e2e47a77bb0" },
+  { name: "エアリーライム", author: "ファルファッレ", gender: "女性", img: "images/char-215.jpg", atlasId: "b97cf785-d1d0-46e2-a358-0b5d6d194bdf" },
+  { name: "レイニーシアン", author: "ファルファッレ", gender: "女性", img: "images/char-216.jpg", atlasId: "284f8a07-eeac-4b80-92ae-a2f6dc7a379d" }
 ];
 
 /* 並び順の番号がそのままID（保存データ nanminGachaV1 の obtained がこの番号を指す。
