@@ -225,7 +225,9 @@ const CHARACTERS = [
   { name: "キャンディーローズ", author: "ファルファッレ", gender: "女性", img: "images/char-213.jpg", atlasId: "363a0198-885d-4565-9d51-ae6fadb7042b" },
   { name: "シャイニーシトラス", author: "ファルファッレ", gender: "女性", img: "images/char-214.jpg", atlasId: "e16f67f2-ec8b-4482-b7da-7e2e47a77bb0" },
   { name: "エアリーライム", author: "ファルファッレ", gender: "女性", img: "images/char-215.jpg", atlasId: "b97cf785-d1d0-46e2-a358-0b5d6d194bdf" },
-  { name: "レイニーシアン", author: "ファルファッレ", gender: "女性", img: "images/char-216.jpg", atlasId: "284f8a07-eeac-4b80-92ae-a2f6dc7a379d" }
+  { name: "レイニーシアン", author: "ファルファッレ", gender: "女性", img: "images/char-216.jpg", atlasId: "284f8a07-eeac-4b80-92ae-a2f6dc7a379d" },
+  { name: "ヴィエラ", author: "さにむさん", gender: "女性", img: "images/char-217.jpg", atlasId: "12336138-6262-4105-af4d-3009465cad4c" },
+  { name: "三杖 裕一郎", author: "さにむさん", gender: "男性", img: "images/char-218.jpg", atlasId: "82c03997-2abb-4a1e-a6e4-90d4ea1f5d55" }
 ];
 
 /* 並び順の番号がそのままID（保存データ nanminGachaV1 の obtained がこの番号を指す。
