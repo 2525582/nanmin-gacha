@@ -228,7 +228,8 @@ const CHARACTERS = [
   { name: "レイニーシアン", author: "ファルファッレ", gender: "女性", img: "images/char-216.jpg", atlasId: "284f8a07-eeac-4b80-92ae-a2f6dc7a379d" },
   { name: "ヴィエラ", author: "さにむさん", gender: "女性", img: "images/char-217.jpg", atlasId: "12336138-6262-4105-af4d-3009465cad4c" },
   { name: "三杖 裕一郎", author: "さにむさん", gender: "男性", img: "images/char-218.jpg", atlasId: "82c03997-2abb-4a1e-a6e4-90d4ea1f5d55" },
-  { name: "リリュ", author: "烏龍茶", gender: "男性", img: "images/char-219.jpg", atlasId: "b8e9afb9-3a61-4ae5-ac8a-d6d8bc38a1e9" }
+  { name: "リリュ", author: "烏龍茶", gender: "男性", img: "images/char-219.jpg", atlasId: "b8e9afb9-3a61-4ae5-ac8a-d6d8bc38a1e9" },
+  { name: "渡邊 涼", author: "ものもの汰", gender: "男性", img: "images/char-220.jpg", atlasId: "4713a4cc-e1a2-47c7-8450-c634590afc66" }
 ];
 
 /* 並び順の番号がそのままID（保存データ nanminGachaV1 の obtained がこの番号を指す。
