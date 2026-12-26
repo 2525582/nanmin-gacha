@@ -229,7 +229,15 @@ const CHARACTERS = [
   { name: "ヴィエラ", author: "さにむさん", gender: "女性", img: "images/char-217.jpg", atlasId: "12336138-6262-4105-af4d-3009465cad4c" },
   { name: "三杖 裕一郎", author: "さにむさん", gender: "男性", img: "images/char-218.jpg", atlasId: "82c03997-2abb-4a1e-a6e4-90d4ea1f5d55" },
   { name: "リリュ", author: "烏龍茶", gender: "男性", img: "images/char-219.jpg", atlasId: "b8e9afb9-3a61-4ae5-ac8a-d6d8bc38a1e9" },
-  { name: "渡邊 涼", author: "ものもの汰", gender: "男性", img: "images/char-220.jpg", atlasId: "4713a4cc-e1a2-47c7-8450-c634590afc66" }
+  { name: "渡邊 涼", author: "ものもの汰", gender: "男性", img: "images/char-220.jpg", atlasId: "4713a4cc-e1a2-47c7-8450-c634590afc66" },
+  { name: "巳原 彩姫", author: "残機", gender: "女性", img: "images/char-221.jpg", atlasId: "00e7c433-b804-48fe-96a5-e4979b184c49" },
+  { name: "マリー", author: "ぽ む", gender: "女性", img: "images/char-222.jpg", atlasId: "9d82c099-9048-42a8-91e5-70a6e771000a" },
+  { name: "エリス", author: "ぽ む", gender: "女性", img: "images/char-223.jpg", atlasId: "45588ce8-9624-4766-9653-2762c2b2a65c" },
+  { name: "阿久津ちゃん", author: "ファルファッレ", gender: "女性", img: "images/char-224.jpg", atlasId: "63726fc1-c72b-4628-aa39-b80ec35e9ef6" },
+  { name: "赤橋 真莉", author: "ものもの汰", gender: "女性", img: "images/char-225.jpg", atlasId: "b981de78-7a43-44d9-8809-13af9b6bd22f" },
+  { name: "叶多", author: "白米", gender: "男性", img: "images/char-226.jpg", atlasId: "5feb7f16-99b5-41f3-a349-1b4e5e118b52" },
+  { name: "倫也", author: "白米", gender: "男性", img: "images/char-227.jpg", atlasId: "a4846fec-59bd-4642-9cb0-900e62a7a08e" },
+  { name: "ダンテ・ベルモンド", author: "ファルファッレ", gender: "男性", img: "images/char-228.jpg", atlasId: "88529bf4-5488-40ae-ae94-32f0d3aa3841" }
 ];
 
 /* 並び順の番号がそのままID（保存データ nanminGachaV1 の obtained がこの番号を指す。
