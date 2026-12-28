@@ -241,7 +241,9 @@ const CHARACTERS = [
   { name: "ゼノ・クロウ", author: "ヒカリ", gender: "男性", img: "images/char-229.jpg", atlasId: "6f3d3f7f-0897-4807-a93d-a74888e4c961" },
   { name: "シルヴァン・ウォーデン", author: "ゆんゆん", gender: "男性", img: "images/char-230.jpg", atlasId: "c4c5b7d3-8574-49ce-9c9b-02d04b87959e" },
   { name: "エシル", author: "烏龍茶", gender: "無性", img: "images/char-231.jpg", atlasId: "0ba1ac20-1fb9-499b-942c-e6db4d6dd741" },
-  { name: "くちなわさん", author: "さにむさん", gender: "男性", img: "images/char-232.jpg", atlasId: "32b1f40c-710f-42de-8d84-f89847d4f5de" }
+  { name: "くちなわさん", author: "さにむさん", gender: "男性", img: "images/char-232.jpg", atlasId: "32b1f40c-710f-42de-8d84-f89847d4f5de" },
+  { name: "会岸 郁", author: "ゆんゆん", gender: "女性", img: "images/char-233.jpg", atlasId: "17ab7ea5-57ae-4c0b-9c9c-8fc698f60ba1" },
+  { name: "三崎 瀬那", author: "ファルファッレ", gender: "男性", img: "images/char-234.jpg", atlasId: "e062dcac-5d03-4130-b447-3924927d2e60" }
 ];
 
 /* 並び順の番号がそのままID（保存データ nanminGachaV1 の obtained がこの番号を指す。
