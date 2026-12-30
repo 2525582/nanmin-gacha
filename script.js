@@ -243,7 +243,17 @@ const CHARACTERS = [
   { name: "エシル", author: "烏龍茶", gender: "無性", img: "images/char-231.jpg", atlasId: "0ba1ac20-1fb9-499b-942c-e6db4d6dd741" },
   { name: "くちなわさん", author: "さにむさん", gender: "男性", img: "images/char-232.jpg", atlasId: "32b1f40c-710f-42de-8d84-f89847d4f5de" },
   { name: "会岸 郁", author: "ゆんゆん", gender: "女性", img: "images/char-233.jpg", atlasId: "17ab7ea5-57ae-4c0b-9c9c-8fc698f60ba1" },
-  { name: "三崎 瀬那", author: "ファルファッレ", gender: "男性", img: "images/char-234.jpg", atlasId: "e062dcac-5d03-4130-b447-3924927d2e60" }
+  { name: "三崎 瀬那", author: "ファルファッレ", gender: "男性", img: "images/char-234.jpg", atlasId: "e062dcac-5d03-4130-b447-3924927d2e60" },
+  { name: "ノクリ", author: "ぱんだ", gender: "不明", img: "images/char-235.jpg", atlasId: "9781dfa7-0617-4cfa-8bfd-329b3cdb50cd" },
+  { name: "ミナモ", author: "ぱんだ", gender: "不明", img: "images/char-236.jpg", atlasId: "cc378586-9cd4-432a-a224-2d31431c881d" },
+  { name: "アレク・グランツ", author: "残機", gender: "男性", img: "images/char-237.jpg", atlasId: "404dca47-7140-4e1c-ba8a-49ac1e4976f6" },
+  { name: "リヒト・ヴァイス", author: "残機", gender: "男性", img: "images/char-238.jpg", atlasId: "c93cd2de-305e-46b4-a45c-5b85a4c524f4" },
+  { name: "カイル", author: "サクラサク", gender: "男性", img: "images/char-239.jpg", atlasId: "5d93c043-f915-4d59-9d5f-48e608d2cc02" },
+  { name: "ララ", author: "白米", gender: "無性", img: "images/char-240.jpg", atlasId: "28476bbb-bbb4-45ff-8899-a7fc576b74f7" },
+  { name: "ヴァレンティノ・カーライル", author: "ヒカリ", gender: "男性", img: "images/char-241.jpg", atlasId: "3c7cf9dc-05b6-4c01-892b-3ef8728f1d7e" },
+  { name: "シャノ", author: "ファルファッレ", gender: "男性", img: "images/char-242.jpg", atlasId: "6e9f4d24-d953-430f-bab4-a2646c028c1d" },
+  { name: "レヴ", author: "ものもの汰", gender: "男性", img: "images/char-243.jpg", atlasId: "cfc2aecf-ece2-4df9-8512-3af71f045c61" },
+  { name: "波瑠", author: "ものもの汰", gender: "男性", img: "images/char-244.jpg", atlasId: "5fd68688-b4ed-45aa-a828-3e59a87481ab" }
 ];
 
 /* 並び順の番号がそのままID（保存データ nanminGachaV1 の obtained がこの番号を指す。
