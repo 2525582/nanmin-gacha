@@ -253,7 +253,10 @@ const CHARACTERS = [
   { name: "ヴァレンティノ・カーライル", author: "ヒカリ", gender: "男性", img: "images/char-241.jpg", atlasId: "3c7cf9dc-05b6-4c01-892b-3ef8728f1d7e" },
   { name: "シャノ", author: "ファルファッレ", gender: "男性", img: "images/char-242.jpg", atlasId: "6e9f4d24-d953-430f-bab4-a2646c028c1d" },
   { name: "レヴ", author: "ものもの汰", gender: "男性", img: "images/char-243.jpg", atlasId: "cfc2aecf-ece2-4df9-8512-3af71f045c61" },
-  { name: "波瑠", author: "ものもの汰", gender: "男性", img: "images/char-244.jpg", atlasId: "5fd68688-b4ed-45aa-a828-3e59a87481ab" }
+  { name: "波瑠", author: "ものもの汰", gender: "男性", img: "images/char-244.jpg", atlasId: "5fd68688-b4ed-45aa-a828-3e59a87481ab" },
+  { name: "エンフォルト･サンクチュアリ", author: "横木 零", gender: "女性", img: "images/char-245.jpg", atlasId: "9f3d2725-f35c-41c0-8414-5613f7feef79" },
+  { name: "ラネオス シルヂオ", author: "サクラサク", gender: "男性", img: "images/char-246.jpg", atlasId: "37bff03c-1417-4b88-8178-cbfa144f3b48" },
+  { name: "舒 铭翔", author: "さにむさん", gender: "男性", img: "images/char-247.jpg", atlasId: "cf7fe385-5866-4cef-879b-dd950ae55fe2" }
 ];
 
 /* 並び順の番号がそのままID（保存データ nanminGachaV1 の obtained がこの番号を指す。
