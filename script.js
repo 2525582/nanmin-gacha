@@ -256,7 +256,22 @@ const CHARACTERS = [
   { name: "波瑠", author: "ものもの汰", gender: "男性", img: "images/char-244.jpg", atlasId: "5fd68688-b4ed-45aa-a828-3e59a87481ab" },
   { name: "エンフォルト･サンクチュアリ", author: "横木 零", gender: "女性", img: "images/char-245.jpg", atlasId: "9f3d2725-f35c-41c0-8414-5613f7feef79" },
   { name: "ラネオス シルヂオ", author: "サクラサク", gender: "男性", img: "images/char-246.jpg", atlasId: "37bff03c-1417-4b88-8178-cbfa144f3b48" },
-  { name: "舒 铭翔", author: "さにむさん", gender: "男性", img: "images/char-247.jpg", atlasId: "cf7fe385-5866-4cef-879b-dd950ae55fe2" }
+  { name: "舒 铭翔", author: "さにむさん", gender: "男性", img: "images/char-247.jpg", atlasId: "cf7fe385-5866-4cef-879b-dd950ae55fe2" },
+  { name: "ミテイ", author: "横木 零", gender: "その他", img: "images/char-248.jpg", atlasId: "aa5012f6-2688-4083-97fa-982e7175251a" },
+  { name: "ロリップ", author: "さにむさん", gender: "女性", img: "images/char-249.jpg", atlasId: "0717ac62-9af4-43d3-bcb4-2cd438a896b1" },
+  { name: "黒木 宵", author: "烏龍茶", gender: "女性", img: "images/char-250.jpg", atlasId: "a7b4d6b0-74f5-402e-a27f-e533c5f394f1" },
+  { name: "黒木 影", author: "めると", gender: "男性", img: "images/char-251.jpg", atlasId: "f00361f8-b8c1-493e-943b-2f0a8994d7bd" },
+  { name: "コニレーヴェ・リノリュレット", author: "是が非", gender: "男性", img: "images/char-252.jpg", atlasId: "5cccd583-238b-4312-b7dc-e61a914be1cb" },
+  { name: "ミスティ・リノリュレット", author: "ヒカリ", gender: "男性", img: "images/char-253.jpg", atlasId: "9f84c082-9042-4ed5-b543-6f96e006d4f5" },
+  { name: "マシュ・リノリュレット", author: "残機", gender: "男性", img: "images/char-254.jpg", atlasId: "1e2c012b-2804-4aec-941c-061836b9bc05" },
+  { name: "陳楽", author: "ムー", gender: "男性", img: "images/char-255.jpg", atlasId: "67640b4c-352f-4111-9acd-83285f405e7c" },
+  { name: "藤宮 千景", author: "残機", gender: "男性", img: "images/char-256.jpg", atlasId: "9a77ba8a-4961-4296-bab1-d0d37ae74909" },
+  { name: "佳乃", author: "さびな", gender: "女性", img: "images/char-257.jpg", atlasId: "6e7c3b29-d3ad-46e3-9098-4bf8b56473e9" },
+  { name: "橘 美鶴", author: "残機", gender: "男性", img: "images/char-258.jpg", atlasId: "a1206dda-5b41-450b-b53f-014e45d63ebc" },
+  { name: "京月尾上", author: "ヒカリ", gender: "男性", img: "images/char-259.jpg", atlasId: "077943f8-8187-4b06-9dd1-ae295444ec5a" },
+  { name: "結月 莉々", author: "烏龍茶", gender: "女性", img: "images/char-260.jpg", atlasId: "83f2b302-1ae4-4673-a2c3-0a7abab9603c" },
+  { name: "四辻 福", author: "是が非", gender: "男性", img: "images/char-261.jpg", atlasId: "c4c19a67-6d75-436e-90b3-89ed0a497a19" },
+  { name: "四辻 凪", author: "是が非", gender: "男性", img: "images/char-262.jpg", atlasId: "b8fd73c4-227c-4dd4-b6e9-61f296841b50" }
 ];
 
 /* 並び順の番号がそのままID（保存データ nanminGachaV1 の obtained がこの番号を指す。
